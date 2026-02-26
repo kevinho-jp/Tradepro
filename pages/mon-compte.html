@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon compte - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .account-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+        .account-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .account-header h1 {
+            margin: 0;
+        }
+        .account-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .account-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .account-card h2 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-label {
+            color: #64748b;
+        }
+        .info-value {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .premium-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .trial-badge {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .progress-container {
+            background: #f1f5f9;
+            height: 10px;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        .progress-bar {
+            background: #10b981;
+            height: 10px;
+            border-radius: 5px;
+            width: 0%;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .stat-card {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        .btn-upgrade {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        body.dark-mode .account-card {
+            background: #1e293b;
+        }
+        body.dark-mode .account-card h2,
+        body.dark-mode .info-value {
+            color: #f8fafc;
+        }
+        body.dark-mode .stat-card {
+            background: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation</a>
+            <a href="/pages/analyseur-marche.html">Analyseur</a>
+            <a href="/pages/mon-compte.html" class="active">Mon compte</a>
+        </div>
+    </nav>
+
+    <div class="account-container">
+        <div class="account-header">
+            <div>
+                <h1>👤 Mon compte</h1>
+                <p id="userEmail">utilisateur@email.com</p>
+            </div>
+            <div>
+                <span class="premium-badge" id="accountBadge">Compte Premium</span>
+            </div>
+        </div>
+
+        <div class="account-grid">
+            <div>
+                <!-- Informations personnelles -->
+                <div class="account-card">
+                    <h2>📋 Informations personnelles</h2>
+                    <div class="info-row">
+                        <span class="info-label">Nom</span>
+                        <span class="info-value" id="userName">John Doe</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="userEmailDetail">utilisateur@email.com</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Membre depuis</span>
+                        <span class="info-value" id="memberSince">15 février 2026</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value" id="accountStatus">Premium</span>
+                    </div>
+                </div>
+
+                <!-- Statistiques de trading -->
+                <div class="account-card">
+                    <h2>📊 Statistiques</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTrades">47</div>
+                            <div class="stat-label">Trades</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="winRate">68%</div>
+                            <div class="stat-label">Win rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="profit">+2340</div>
+                            <div class="stat-label">Profit ($)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="rr">1.8</div>
+                            <div class="stat-label">R/R moyen</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Abonnement -->
+            <div>
+                <div class="account-card">
+                    <h2>💳 Mon abonnement</h2>
+                    <div class="info-row">
+                        <span class="info-label">Forfait</span>
+                        <span class="info-value" id="planName">Premium Mensuel</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Prix</span>
+                        <span class="info-value" id="planPrice">29,99$ / mois</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Prochain paiement</span>
+                        <span class="info-value" id="nextPayment">15/03/2026</span>
+                    </div>
+                    
+                    <div style="margin: 1.5rem 0;">
+                        <div class="info-label" style="margin-bottom: 0.5rem;">Analyses utilisées ce mois</div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="analysesProgress" style="width: 45%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span class="info-label">45/100</span>
+                            <span class="info-label">45%</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-upgrade" id="upgradeBtn" onclick="upgrade()">Changer de forfait</button>
+                    <button style="background: #dc2626; margin-top: 0.5rem;" class="btn-upgrade" onclick="cancel()">Résilier</button>
+                </div>
+
+                <div class="account-card">
+                    <h2>📚 Formation SMC</h2>
+                    <div class="info-row">
+                        <span class="info-label">Progression</span>
+                        <span class="info-value" id="courseProgress">12/17 chapitres</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 70%;"></div>
+                    </div>
+                    <a href="/pages/formation-smc.html" style="display: block; text-align: center; margin-top: 1rem; color: #10b981;">Continuer la formation →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation</a>
+                <a href="/pages/contact.html">Support</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 TradePro</div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script src="/assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger les données utilisateur depuis localStorage
+            const user = localStorage.getItem('tradepro_user') || 'utilisateur@email.com';
+            const isPremium = localStorage.getItem('tradepro_premium') === 'true';
+            const trialStart = localStorage.getItem('tradepro_trial_start');
+
+            document.getElementById('userEmail').innerText = user;
+            document.getElementById('userEmailDetail').innerText = user;
+            document.getElementById('userName').innerText = 'Kevin Mukendi';
+            
+            // Gérer le statut
+            if (isPremium) {
+                document.getElementById('accountBadge').innerText = 'Compte Premium';
+                document.getElementById('accountBadge').className = 'premium-badge';
+                document.getElementById('accountStatus').innerText = 'Premium';
+                document.getElementById('planName').innerText = 'Premium Mensuel';
+                document.getElementById('planPrice').innerText = '29,99$ / mois';
+            } else if (trialStart) {
+                document.getElementById('accountBadge').innerText = 'Essai gratuit';
+                document.getElementById('accountBadge').className = 'trial-badge';
+                document.getElementById('accountStatus').innerText = 'Essai (7 jours)';
+                document.getElementById('planName').innerText = 'Essai gratuit';
+                document.getElementById('planPrice').innerText = '0$';
+            } else {
+                document.getElementById('accountBadge').innerText = 'Compte gratuit';
+                document.getElementById('accountStatus').innerText = 'Gratuit';
+                document.getElementById('planName').innerText = 'Gratuit';
+                document.getElementById('planPrice').innerText = '0$';
+            }
+
+            // Calculer les jours restants d'essai
+            if (trialStart) {
+                const start = new Date(parseInt(trialStart));
+                const now = new Date();
+                const daysPassed = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+                const daysLeft = 7 - daysPassed;
+                if (daysLeft > 0) {
+                    document.getElementById('nextPayment').innerText = `${daysLeft} jours restants`;
+                } else {
+                    document.getElementById('nextPayment').innerText = 'Expiré';
+                }
+            }
+        });
+
+        function upgrade() {
+            window.location.href = "/pages/formation-smc.html#pricing";
+        }
+
+        function cancel() {
+            if (confirm("Êtes-vous sûr de vouloir résilier votre abonnement ?")) {
+                alert("Votre abonnement sera résilié à la fin de la période en cours.");
+            }
+        }
+    </script>
+</body>
+</html>

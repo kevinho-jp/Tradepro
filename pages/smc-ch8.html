@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch8: BOS - Break of Structure - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .structure-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #10b981;
+        }
+        .bos-diagram {
+            display: flex;
+            justify-content: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 20px;
+        }
+        .bos-box {
+            text-align: center;
+            padding: 1rem;
+        }
+        .arrow-up {
+            color: #10b981;
+            font-size: 2rem;
+        }
+        .arrow-down {
+            color: #dc2626;
+            font-size: 2rem;
+        }
+        .example-box {
+            background: #e6f7f0;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .important-box {
+            background: #fef9e7;
+            border-left: 4px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-option {
+            padding: 0.8rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+        .quiz-option.correct {
+            background: #10b98120;
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background: #dc262620;
+            border-color: #dc2626;
+        }
+        .chart-svg {
+            width: 100%;
+            height: 200px;
+            margin: 2rem 0;
+        }
+        body.dark-mode .structure-card {
+            background: #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>📐 Chapitre 8: BOS – Break of Structure</h1>
+            <p>Comprendre les changements de structure de marché</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Avancé</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 35 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction au Break of Structure</h2>
+            <p>Le Break of Structure (BOS) est un concept fondamental du SMC qui permet d'identifier le moment où la structure du marché change. C'est un signal que les institutions ont pris le contrôle et que la tendance va probablement se poursuivre dans la direction du BOS.</p>
+
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Maîtriser l'identification des BOS et savoir les utiliser pour confirmer les tendances et trouver des points d'entrée.</p>
+            </div>
+
+            <h2>1. Qu'est-ce qu'un Break of Structure ?</h2>
+
+            <p>Un BOS se produit lorsque le prix casse un swing point (plus haut ou plus bas) significatif, indiquant que la tendance actuelle est suffisamment forte pour continuer.</p>
+
+            <div class="structure-card">
+                <h3>📈 BOS haussier (Bullish BOS)</h3>
+                <p>Le prix casse un précédent plus haut, indiquant une poursuite de la tendance haussière.</p>
+                <div class="bos-diagram">
+                    <div class="bos-box">
+                        <div class="arrow-up">⬆️</div>
+                        <div>Nouveau plus haut</div>
+                    </div>
+                    <div class="bos-box" style="font-size: 2rem;">→</div>
+                    <div class="bos-box">
+                        <div>Ancien plus haut</div>
+                        <div class="arrow-up">⬆️</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="structure-card">
+                <h3>📉 BOS baissier (Bearish BOS)</h3>
+                <p>Le prix casse un précédent plus bas, indiquant une poursuite de la tendance baissière.</p>
+                <div class="bos-diagram">
+                    <div class="bos-box">
+                        <div class="arrow-down">⬇️</div>
+                        <div>Nouveau plus bas</div>
+                    </div>
+                    <div class="bos-box" style="font-size: 2rem;">→</div>
+                    <div class="bos-box">
+                        <div>Ancien plus bas</div>
+                        <div class="arrow-down">⬇️</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>2. Différence entre BOS et ChoCH</h2>
+
+            <p>Il est crucial de ne pas confondre BOS et ChoCH (Change of Character) :</p>
+            <ul>
+                <li><strong>BOS :</strong> Confirme la tendance actuelle. Le prix continue dans la même direction.</li>
+                <li><strong>ChoCH :</strong> Indique un changement de tendance. Le prix change de direction.</li>
+            </ul>
+
+            <p>Le BOS intervient APRÈS un ChoCH. D'abord le marché change de caractère (inversion), puis il confirme avec des BOS successifs.</p>
+
+            <h2>3. Comment identifier un BOS valide</h2>
+
+            <h3>📊 Critères de validité</h3>
+            <ul>
+                <li><strong>Swing point significatif :</strong> Le niveau cassé doit être un plus haut/plus bas récent et visible</li>
+                <li><strong>Clôture au-delà :</strong> La bougie doit clôturer au-delà du niveau (pas seulement un wick)</li>
+                <li><strong>Volume :</strong> Idéalement, le volume augmente sur le BOS</li>
+                <li><strong>Contexte :</strong> Le BOS doit s'inscrire dans la structure globale (timeframe supérieure alignée)</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exemple de BOS haussier valide</h3>
+                <p><strong>Situation :</strong> EUR/USD en tendance haussière. Un premier plus haut à 1.0850, puis un retracement à 1.0820. Le prix remonte et casse 1.0850 avec une bougie qui clôture au-dessus.</p>
+                <p><strong>Ce que ça signifie :</strong> La tendance haussière est forte et va probablement continuer. Les institutions continuent d'acheter.</p>
+            </div>
+
+            <h2>4. BOS dans différents contextes</h2>
+
+            <h3>🔵 BOS en tendance haussière</h3>
+            <p>Dans une tendance haussière, les BOS sont des cassures de plus hauts. Ils servent de confirmation pour ajouter des positions longues.</p>
+            <pre style="background: #f8fafc; padding: 1rem;">
+    PRIX
+    ↑
+    |        BOS3
+    |        /\
+    |       /  \
+    |      /    \
+    |     /      \
+    |    /        \    BOS2
+    |   /          \   /\
+    |  /            \ /  \
+    | /              X    \
+    |/               /     \
+    +-----------------------→ TEMPS
+            </pre>
+
+            <h3>🔴 BOS en tendance baissière</h3>
+            <p>Dans une tendance baissière, les BOS sont des cassures de plus bas. Ils confirment la force des vendeurs.</p>
+
+            <h2>5. Stratégies de trading avec les BOS</h2>
+
+            <h3>✅ Stratégie 1: Entrée sur retracement après BOS</h3>
+            <ol>
+                <li>Identifiez un BOS valide (cassure d'un swing point)</li>
+                <li>Attendez un retracement vers un FVG (Fair Value Gap) ou order block</li>
+                <li>Entrez dans la direction du BOS</li>
+                <li>Placez votre stop derrière le FVG</li>
+            </ol>
+
+            <h3>✅ Stratégie 2: Confirmation de tendance</h3>
+            <ol>
+                <li>Une série de BOS dans la même direction confirme la tendance</li>
+                <li>Utilisez les retracements sur les FVG pour ajouter des positions</li>
+                <li>Le dernier BOS avant un ChoCH est souvent le plus fort</li>
+            </ol>
+
+            <div class="example-box">
+                <h3>📌 Exemple de trade complet</h3>
+                <p><strong>Contexte :</strong> GBP/USD en daily a fait un ChoCH haussier. Sur 4H, le prix forme des plus hauts et plus bas ascendants.</p>
+                <p><strong>Identification :</strong> Le prix casse un précédent plus haut à 1.2700 (BOS haussier).</p>
+                <p><strong>Retracement :</strong> Le prix revient sur un FVG entre 1.2670 et 1.2685.</p>
+                <p><strong>Entrée :</strong> Achat à 1.2680, stop à 1.2660 (sous le FVG), objectif prochain BOS à 1.2750.</p>
+                <p><strong>Résultat :</strong> Le prix atteint 1.2750, réalisant 70 pips de gain.</p>
+            </div>
+
+            <h2>6. BOS et timeframes</h2>
+
+            <p>Les BOS sont hiérarchiques :</p>
+            <ul>
+                <li><strong>BOS sur daily :</strong> Tendance majeure, trades de plusieurs jours/semaines</li>
+                <li><strong>BOS sur 4H :</strong> Tendance intermédiaire, trades de 1-3 jours</li>
+                <li><strong>BOS sur 1H/15M :</strong> Tendance intraday, scalping</li>
+            </ul>
+
+            <p>Un BOS sur timeframe supérieur donne plus de poids aux BOS sur timeframes inférieurs.</p>
+
+            <h2>7. Erreurs courantes avec les BOS</h2>
+
+            <div class="important-box">
+                <h3>⚠️ Pièges à éviter</h3>
+                <ul>
+                    <li><strong>Confondre BOS et ChoCH :</strong> Le BOS continue la tendance, le ChoCH la change</li>
+                    <li><strong>Entrer sur le BOS sans retracement :</strong> Risque de courir après le prix</li>
+                    <li><strong>BOS sur des swing points mineurs :</strong> Seuls les niveaux significatifs comptent</li>
+                    <li><strong>Ignorer le contexte :</strong> Un BOS isolé sans alignement des timeframes est faible</li>
+                </ul>
+            </div>
+
+            <h2>8. Exercice pratique</h2>
+
+            <p>Sur un graphique EUR/USD en 4H :</p>
+            <ol>
+                <li>Identifiez une tendance claire (haussière ou baissière)</li>
+                <li>Repérez les swing points (plus hauts/plus bas)</li>
+                <li>Marquez les BOS quand le prix casse ces niveaux</li>
+                <li>Notez comment le prix réagit après chaque BOS (retracement ou continuation)</li>
+            </ol>
+
+            <!-- QUIZ -->
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+
+                <div class="quiz-question">1. Que signifie BOS ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'change', false)">A. Change of Character</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'break', true)">B. Break of Structure</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'balance', false)">C. Balance of Supply</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'bottom', false)">D. Bottom of Structure</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Quelle est la différence entre BOS et ChoCH ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'identique', false)">A. C'est la même chose</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'continue', true)">B. BOS continue la tendance, ChoCH la change</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'inverse', false)">C. BOS change la tendance, ChoCH continue</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'aucun', false)">D. Aucun lien</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Quand est-il préférable d'entrer après un BOS ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'direct', false)">A. Directement sur le BOS</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'retracement', true)">B. Après un retracement sur FVG</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'avant', false)">C. Avant le BOS</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'jamais', false)">D. Jamais</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/smc-ch7.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Chapitre 7: AMD</a>
+                <a href="/pages/smc-ch9.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre 9: ChoCH →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>

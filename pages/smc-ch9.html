@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch9: ChoCH - Change of Character - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .choch-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #fbbf24;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .comparison-item {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .example-box {
+            background: #e6f7f0;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .important-box {
+            background: #fef9e7;
+            border-left: 4px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-option {
+            padding: 0.8rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+        .quiz-option.correct {
+            background: #10b98120;
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background: #dc262620;
+            border-color: #dc2626;
+        }
+        .reversal-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 15px;
+        }
+        .reversal-arrow {
+            font-size: 3rem;
+        }
+        body.dark-mode .choch-card {
+            background: #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>🔄 Chapitre 9: ChoCH – Change of Character</h1>
+            <p>Le signal de retournement de tendance</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Avancé</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 35 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction au Change of Character</h2>
+            <p>Le Change of Character (ChoCH) est le signal le plus important du SMC pour identifier les retournements de tendance. C'est le moment où le marché change de direction, passant d'une tendance haussière à baissière ou vice-versa. Sans ChoCH, pas de changement de tendance.</p>
+
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Maîtriser l'identification des ChoCH, comprendre leur importance et savoir les utiliser pour entrer au début des nouvelles tendances.</p>
+            </div>
+
+            <h2>1. Qu'est-ce qu'un ChoCH ?</h2>
+
+            <p>Un ChoCH se produit lorsque le prix casse un swing point significatif dans la direction opposée à la tendance actuelle, indiquant que la structure du marché a changé et que les institutions ont pris le contrôle dans l'autre direction.</p>
+
+            <div class="reversal-indicator">
+                <div>
+                    <span style="font-size: 2rem;">📈</span>
+                    <p>Tendance haussière</p>
+                </div>
+                <div class="reversal-arrow">→</div>
+                <div>
+                    <span style="color: #fbbf24; font-size: 2rem;">⚠️</span>
+                    <p>ChoCH</p>
+                </div>
+                <div class="reversal-arrow">→</div>
+                <div>
+                    <span style="font-size: 2rem;">📉</span>
+                    <p>Tendance baissière</p>
+                </div>
+            </div>
+
+            <div class="choch-card">
+                <h3>🟡 ChoCH baissier (Bearish ChoCH)</h3>
+                <p>Dans une tendance haussière, le prix casse un précédent plus bas significatif (swing low), indiquant que les vendeurs ont pris le contrôle.</p>
+                <p><strong>Signal :</strong> La tendance haussière est terminée, une tendance baissière commence.</p>
+                <p><strong>À vérifier :</strong> Le plus bas cassé doit être significatif (pas un simple retracement).</p>
+            </div>
+
+            <div class="choch-card">
+                <h3>🟢 ChoCH haussier (Bullish ChoCH)</h3>
+                <p>Dans une tendance baissière, le prix casse un précédent plus haut significatif (swing high), indiquant que les acheteurs ont pris le contrôle.</p>
+                <p><strong>Signal :</strong> La tendance baissière est terminée, une tendance haussière commence.</p>
+                <p><strong>À vérifier :</strong> Le plus haut cassé doit être significatif.</p>
+            </div>
+
+            <h2>2. Différence fondamentale entre ChoCH et BOS</h2>
+
+            <p>C'est l'une des confusions les plus fréquentes en SMC. Il est crucial de comprendre la différence :</p>
+
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h3 style="color: #10b981;">📊 BOS</h3>
+                    <p><strong>Break of Structure</strong></p>
+                    <p>✅ Continue la tendance</p>
+                    <p>✅ Confirme la direction</p>
+                    <p>✅ Signal de poursuite</p>
+                    <p>📈 Hausse : casse un plus haut</p>
+                    <p>📉 Baisse : casse un plus bas</p>
+                </div>
+                <div class="comparison-item">
+                    <h3 style="color: #fbbf24;">🔄 ChoCH</h3>
+                    <p><strong>Change of Character</strong></p>
+                    <p>🔄 Change la tendance</p>
+                    <p>🔄 Inverse la direction</p>
+                    <p>🔄 Signal de retournement</p>
+                    <p>📈 Hausse : casse un plus bas</p>
+                    <p>📉 Baisse : casse un plus haut</p>
+                </div>
+            </div>
+
+            <p><strong>Règle d'or à retenir :</strong></p>
+            <ul>
+                <li>En tendance haussière : BOS = nouveau plus haut / ChoCH = nouveau plus bas</li>
+                <li>En tendance baissière : BOS = nouveau plus bas / ChoCH = nouveau plus haut</li>
+                <li>Un BOS suit toujours un ChoCH. D'abord le ChoCH signale le changement, puis les BOS confirment la nouvelle tendance.</li>
+            </ul>
+
+            <h2>3. Comment identifier un ChoCH valide</h2>
+
+            <h3>📊 Critères de validité</h3>
+            <ul>
+                <li><strong>Niveau significatif :</strong> Le niveau cassé doit être un swing point majeur (plus haut/plus bas qui a arrêté le prix plusieurs fois)</li>
+                <li><strong>Clôture nette :</strong> La bougie doit clôturer franchement au-delà du niveau (pas seulement un wick)</li>
+                <li><strong>Contexte de liquidité :</strong> Idéalement, le ChoCH intervient après une prise de liquidité</li>
+                <li><strong>Volume :</strong> Le volume augmente souvent sur un ChoCH valide</li>
+                <li><strong>Alignement des timeframes :</strong> Un ChoCH est plus fort s'il est confirmé sur timeframe supérieur</li>
+            </ul>
+
+            <h3>📈 Exemple de séquence complète</h3>
+            <ol>
+                <li><strong>Tendance haussière :</strong> Le prix forme des plus hauts et plus bas ascendants</li>
+                <li><strong>Prise de liquidité :</strong> Le prix monte prendre la liquidité au-dessus d'un ancien plus haut</li>
+                <li><strong>Retournement :</strong> Le prix redescend et casse un précédent plus bas → <strong>ChoCH baissier</strong></li>
+                <li><strong>Confirmation :</strong> Le prix continue de former des plus bas descendants → BOS baissiers</li>
+            </ol>
+
+            <div class="example-box">
+                <h3>📌 Exemple concret de ChoCH baissier</h3>
+                <p><strong>Situation :</strong> EUR/USD en tendance haussière depuis 3 semaines. Dernier plus bas à 1.0850. Le prix monte jusqu'à 1.0950, puis redescend et casse 1.0850 avec une bougie qui clôture en dessous.</p>
+                <p><strong>Ce que ça signifie :</strong> La structure haussière est brisée. Le ChoCH baissier est validé. Les vendeurs ont pris le contrôle.</p>
+                <p><strong>Confirmation :</strong> Après le ChoCH, le prix forme un nouveau plus bas à 1.0830 (BOS baissier) confirmant le changement.</p>
+                <p><strong>Plan de trade :</strong> Attendre un retracement vers un FVG pour entrer en vente.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>📌 Exemple concret de ChoCH haussier</h3>
+                <p><strong>Situation :</strong> GBP/USD en tendance baissière. Dernier plus haut à 1.2500. Le prix descend jusqu'à 1.2350, puis remonte et casse 1.2500 avec clôture au-dessus.</p>
+                <p><strong>Ce que ça signifie :</strong> La tendance baissière est terminée. Les acheteurs reprennent le contrôle.</p>
+                <p><strong>Confirmation :</strong> Nouveau plus haut à 1.2550 (BOS haussier).</p>
+            </div>
+
+            <h2>4. La séquence BOS/ChoCH complète</h2>
+
+            <pre style="background: #f8fafc; padding: 2rem; border-radius: 10px; overflow-x: auto;">
+    PRIX
+    ↑
+    |                    BOS
+    |                    /\
+    |                   /  \
+    |                  /    \
+    |                 /      \
+    |                /        \
+    |               /          \
+    |              /            \
+    |             /              \
+    |            /                \
+    |           /                  \
+    |          /                    \
+    |         /                      \
+    |        /                        \
+    |       /                          \
+    |      /                            \
+    |     /                              \
+    |    /                                \
+    |   /                                  \
+    |  /                                    \
+    | /                                      \
+    |/                                        \
+    +----------------------------------------→ TEMPS
+    Tend baissière  ChoCH      Tend haussière  BOS
+                    haussier
+            </pre>
+
+            <h2>5. Stratégies de trading avec les ChoCH</h2>
+
+            <h3>✅ Stratégie 1: Entrée sur retracement après ChoCH</h3>
+            <ol>
+                <li>Identifiez un ChoCH valide (cassure d'un swing point opposé)</li>
+                <li>Attendez un retracement vers un FVG (Fair Value Gap) dans la nouvelle direction</li>
+                <li>Entrez dans la direction du ChoCH</li>
+                <li>Placez votre stop au-delà du FVG</li>
+            </ol>
+
+            <h3>✅ Stratégie 2: Confirmation par BOS</h3>
+            <ol>
+                <li>Attendez le premier BOS après le ChoCH (confirmation de la nouvelle tendance)</li>
+                <li>Entrez sur le retracement suivant</li>
+                <li>Cette stratégie est plus lente mais plus fiable</li>
+            </ol>
+
+            <h3>✅ Stratégie 3: ChoCH sur multiple timeframes</h3>
+            <ol>
+                <li>Un ChoCH sur 4H est plus fort qu'un ChoCH sur 15M</li>
+                <li>Attendez la confirmation sur timeframe inférieur pour entrer</li>
+            </ol>
+
+            <h2>6. Erreurs courantes avec les ChoCH</h2>
+
+            <div class="important-box">
+                <h3>⚠️ Pièges à éviter</h3>
+                <ul>
+                    <li><strong>Confondre BOS et ChoCH :</strong> C'est l'erreur la plus fréquente. BOS continue, ChoCH change.</li>
+                    <li><strong>Entrer trop tôt :</strong> Attendez la clôture de la bougie au-delà du niveau.</li>
+                    <li><strong>Niveaux non significatifs :</strong> Un ChoCH sur un swing point mineur a moins de valeur.</li>
+                    <li><strong>Ignorer le contexte :</strong> Un ChoCH isolé sans prise de liquidité préalable est suspect.</li>
+                    <li><strong>FOMO (Fear Of Missing Out) :</strong> Ne pas courir après le prix. Attendez un retracement.</li>
+                </ul>
+            </div>
+
+            <h2>7. Exercice pratique</h2>
+
+            <p>Sur un graphique EUR/USD en 4H :</p>
+            <ol>
+                <li>Identifiez une tendance claire (haussière ou baissière)</li>
+                <li>Repérez le dernier swing point opposé (plus bas en tendance haussière, plus haut en tendance baissière)</li>
+                <li>Surveillez quand le prix casse ce niveau avec clôture</li>
+                <li>Notez le volume et le contexte de liquidité</li>
+                <li>Après le ChoCH, cherchez un FVG pour une entrée</li>
+            </ol>
+
+            <!-- QUIZ -->
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+
+                <div class="quiz-question">1. Que signifie ChoCH ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'change', false)">A. Change of High</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'character', true)">B. Change of Character</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'channel', false)">C. Change of Channel</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'chart', false)">D. Change of Chart</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Quelle est la différence entre ChoCH et BOS ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'identique', false)">A. C'est la même chose</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'continue', true)">B. BOS continue la tendance, ChoCH la change</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'inverse', false)">C. BOS change la tendance, ChoCH continue</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'aucun', false)">D. Aucun lien</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Dans une tendance haussière, un ChoCH baissier se produit quand le prix casse :</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'haut', false)">A. Un plus haut</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'bas', true)">B. Un plus bas</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'milieu', false)">C. Le milieu du range</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'résistance', false)">D. Une résistance</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">4. Quel élément renforce la validité d'un ChoCH ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'seul', false)">A. Un mouvement isolé</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'liquidite', true)">B. Une prise de liquidité préalable</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'volume', false)">C. Un volume faible</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'retrace', false)">D. Un retracement profond</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/smc-ch8.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Chapitre 8: BOS</a>
+                <a href="/pages/smc-ch10.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre 10: MSS →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>

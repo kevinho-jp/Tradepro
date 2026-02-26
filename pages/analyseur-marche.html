@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyseur de marché Premium - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .premium-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-align: center;
+        }
+        .trial-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .analyzer-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .asset-selector {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .asset-group {
+            margin-bottom: 2rem;
+        }
+        .asset-group h3 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .asset-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin: 0.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: calc(33% - 0.6rem);
+            display: inline-block;
+            text-align: center;
+        }
+        .asset-btn:hover {
+            border-color: #10b981;
+            background: #e6f7f0;
+        }
+        .asset-btn.selected {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        .results-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .signal-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+        .signal-buy {
+            border-left-color: #10b981;
+        }
+        .signal-sell {
+            border-left-color: #dc2626;
+        }
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .signal-asset {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .signal-type {
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .type-buy {
+            background: #10b98120;
+            color: #10b981;
+        }
+        .type-sell {
+            background: #dc262620;
+            color: #dc2626;
+        }
+        .signal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .signal-detail-item {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        .signal-detail-label {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        .signal-detail-value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .timeframe-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .timeframe-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .timeframe-btn:hover, .timeframe-btn.active {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        .upgrade-prompt {
+            background: #fef9e7;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            border: 2px solid #fbbf24;
+        }
+        .countdown {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #10b981;
+            margin: 1rem 0;
+        }
+        .limit-badge {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+        body.dark-mode .asset-selector,
+        body.dark-mode .results-panel,
+        body.dark-mode .signal-card,
+        body.dark-mode .signal-detail-item {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        body.dark-mode .asset-btn {
+            background: #0f172a;
+            color: #94a3b8;
+        }
+        body.dark-mode .asset-btn:hover {
+            background: #10b981;
+            color: white;
+        }
+        body.dark-mode .timeframe-btn {
+            background: #0f172a;
+            color: #94a3b8;
+            border-color: #334155;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <div class="dropdown">
+                <span class="dropbtn">📊 Outils ▼</span>
+                <div class="dropdown-content">
+                    <a href="/pages/calculateur-risque.html">Calculateur de risque</a>
+                    <a href="/pages/simulateur-levier.html">Simulateur de levier</a>
+                    <a href="/pages/convertisseur-forex.html">Convertisseur Forex</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <span class="dropbtn">📚 Formation ▼</span>
+                <div class="dropdown-content">
+                    <a href="/pages/formation-smc.html">Formation SMC</a>
+                    <a href="/pages/analyse-fondamentale.html">Analyse fondamentale</a>
+                </div>
+            </div>
+            <a href="/pages/analyseur-marche.html" class="active" style="color: #10b981; font-weight: 600;">🔍 Analyseur Premium</a>
+            <a href="/pages/contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 2rem;">
+        <!-- Bannière Premium -->
+        <div class="premium-banner" id="premiumBanner">
+            <span class="trial-badge" id="trialBadge">🔥 Essai gratuit - 5 analyses restantes aujourd'hui</span>
+            <h1>🔍 Analyseur de marché intelligent</h1>
+            <p>Détection automatique des setups SMC en temps réel • Forex • Indices • Crypto • Synthétiques</p>
+            <div id="upgradePrompt" style="margin-top: 1rem;">
+                <a href="/pages/formation-smc.html#pricing" style="color: white; text-decoration: underline;">Passez à Premium pour des analyses illimitées →</a>
+            </div>
+        </div>
+
+        <div class="analyzer-grid">
+            <!-- Sélecteur d'actifs -->
+            <div class="asset-selector">
+                <h2 style="margin-bottom: 1.5rem;">📊 Actifs disponibles</h2>
+                
+                <div class="asset-group">
+                    <h3>Forex</h3>
+                    <div>
+                        <span class="asset-btn selected" onclick="selectAsset('EURUSD')">EUR/USD</span>
+                        <span class="asset-btn" onclick="selectAsset('GBPUSD')">GBP/USD</span>
+                        <span class="asset-btn" onclick="selectAsset('USDJPY')">USD/JPY</span>
+                        <span class="asset-btn" onclick="selectAsset('AUDUSD')">AUD/USD</span>
+                        <span class="asset-btn" onclick="selectAsset('USDCAD')">USD/CAD</span>
+                        <span class="asset-btn" onclick="selectAsset('NZDUSD')">NZD/USD</span>
+                    </div>
+                </div>
+
+                <div class="asset-group">
+                    <h3>Indices</h3>
+                    <div>
+                        <span class="asset-btn" onclick="selectAsset('SP500')">S&P 500</span>
+                        <span class="asset-btn" onclick="selectAsset('NAS100')">Nasdaq</span>
+                        <span class="asset-btn" onclick="selectAsset('DJ30')">Dow Jones</span>
+                        <span class="asset-btn" onclick="selectAsset('DAX40')">DAX</span>
+                        <span class="asset-btn" onclick="selectAsset('FTSE100')">FTSE</span>
+                    </div>
+                </div>
+
+                <div class="asset-group">
+                    <h3>Crypto</h3>
+                    <div>
+                        <span class="asset-btn" onclick="selectAsset('BTCUSD')">Bitcoin</span>
+                        <span class="asset-btn" onclick="selectAsset('ETHUSD')">Ethereum</span>
+                        <span class="asset-btn" onclick="selectAsset('BNBUSD')">BNB</span>
+                        <span class="asset-btn" onclick="selectAsset('SOLUSD')">Solana</span>
+                    </div>
+                </div>
+
+                <div class="asset-group">
+                    <h3>Synthétiques</h3>
+                    <div>
+                        <span class="asset-btn" onclick="selectAsset('VOL75')">Volatility 75</span>
+                        <span class="asset-btn" onclick="selectAsset('VOL100')">Volatility 100</span>
+                        <span class="asset-btn" onclick="selectAsset('BOOM1000')">Boom 1000</span>
+                        <span class="asset-btn" onclick="selectAsset('CRASH300')">Crash 300</span>
+                        <span class="asset-btn" onclick="selectAsset('JUMP50')">Jump 50</span>
+                    </div>
+                </div>
+
+                <div class="timeframe-selector">
+                    <span class="timeframe-btn active" onclick="selectTimeframe('15M')">15M</span>
+                    <span class="timeframe-btn" onclick="selectTimeframe('1H')">1H</span>
+                    <span class="timeframe-btn" onclick="selectTimeframe('4H')">4H</span>
+                    <span class="timeframe-btn" onclick="selectTimeframe('1D')">1J</span>
+                    <span class="timeframe-btn" onclick="selectTimeframe('1W')">1S</span>
+                </div>
+
+                <button class="btn-premium" onclick="actualiserAnalyse()" style="margin-top: 1rem;">🔄 Actualiser l'analyse</button>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                    <p style="color: #64748b; font-size: 0.9rem;">Analyses aujourd'hui: <span id="analysesCount">5</span>/<span id="analysesMax">5</span></p>
+                    <div style="height: 8px; background: #e2e8f0; border-radius: 4px;">
+                        <div id="analysesProgress" style="width: 100%; height: 100%; background: #10b981; border-radius: 4px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résultats d'analyse -->
+            <div class="results-panel" id="resultsPanel">
+                <h2 style="margin-bottom: 1.5rem;">📈 Signaux SMC détectés</h2>
+                
+                <!-- Premium : résultats illimités -->
+                <div id="premiumResults">
+                    <div class="signal-card signal-buy">
+                        <div class="signal-header">
+                            <span class="signal-asset">EUR/USD <span style="font-size: 0.9rem; color: #64748b;">15M</span></span>
+                            <span class="signal-type type-buy">ACHAT</span>
+                        </div>
+                        <div class="signal-details">
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">FVG</div>
+                                <div class="signal-detail-value">1.0835 - 1.0842</div>
+                            </div>
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">Order Block</div>
+                                <div class="signal-detail-value">1.0828</div>
+                            </div>
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">Liquidité</div>
+                                <div class="signal-detail-value">1.0810</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                            <span>🎯 TP1: 1.0850 • TP2: 1.0865 • SL: 1.0820</span>
+                            <span style="color: #10b981; font-weight: 600;">RSI: 32</span>
+                        </div>
+                    </div>
+
+                    <div class="signal-card signal-sell">
+                        <div class="signal-header">
+                            <span class="signal-asset">S&P 500 <span style="font-size: 0.9rem; color: #64748b;">1H</span></span>
+                            <span class="signal-type type-sell">VENTE</span>
+                        </div>
+                        <div class="signal-details">
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">FVG</div>
+                                <div class="signal-detail-value">4450 - 4460</div>
+                            </div>
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">Order Block</div>
+                                <div class="signal-detail-value">4475</div>
+                            </div>
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">Liquidité</div>
+                                <div class="signal-detail-value">4480</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                            <span>🎯 TP1: 4430 • TP2: 4410 • SL: 4485</span>
+                            <span style="color: #dc2626; font-weight: 600;">RSI: 72</span>
+                        </div>
+                    </div>
+
+                    <div class="signal-card signal-buy">
+                        <div class="signal-header">
+                            <span class="signal-asset">Bitcoin <span style="font-size: 0.9rem; color: #64748b;">4H</span></span>
+                            <span class="signal-type type-buy">ACHAT</span>
+                        </div>
+                        <div class="signal-details">
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">FVG</div>
+                                <div class="signal-detail-value">42500 - 42700</div>
+                            </div>
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">Order Block</div>
+                                <div class="signal-detail-value">42400</div>
+                            </div>
+                            <div class="signal-detail-item">
+                                <div class="signal-detail-label">Liquidité</div>
+                                <div class="signal-detail-value">42300</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                            <span>🎯 TP1: 43000 • TP2: 43500 • SL: 42200</span>
+                            <span style="color: #10b981; font-weight: 600;">RSI: 38</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Version gratuite : limitée -->
+                <div id="trialResults" style="display: none;">
+                    <div class="signal-card signal-buy">
+                        <div class="signal-header">
+                            <span class="signal-asset">EUR/USD <span style="font-size: 0.9rem; color: #64748b;">15M</span></span>
+                            <span class="signal-type type-buy">ACHAT</span>
+                        </div>
+                        <div style="opacity: 0.7;">
+                            <p>EUR/USD - Setup haussier détecté</p>
+                            <p style="color: #64748b;">Détails complets disponibles en version Premium</p>
+                        </div>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <button class="btn-premium" onclick="window.location.href='/pages/formation-smc.html#pricing'" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Débloquer les détails</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="noSignals" style="display: none; text-align: center; padding: 3rem;">
+                    <p style="color: #64748b;">Aucun signal SMC détecté sur cette paire pour l'instant.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section d'upgrade -->
+        <div class="upgrade-prompt" id="upgradeSection">
+            <h3 style="color: #0f172a;">✨ Passez à Premium pour des analyses illimitées</h3>
+            <p style="color: #64748b; margin: 1rem 0;">Accédez à tous les actifs, tous les timeframes, et recevez des alertes en temps réel</p>
+            <div class="countdown" id="countdown">7 jours d'essai gratuit</div>
+            <button class="btn-premium" onclick="window.location.href='/pages/formation-smc.html#pricing'" style="width: auto; padding: 1rem 3rem;">Voir les offres</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+                <a href="/pages/contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <a href="/pages/mentions-legales.html">Mentions légales</a>
+                <a href="/pages/cgv.html">Conditions d'abonnement</a>
+                <a href="/pages/confidentialite.html">Confidentialité</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC et analyseur de marché
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script src="/assets/js/main.js"></script>
+    <script>
+        // État de l'utilisateur (simulé)
+        let isPremium = localStorage.getItem('tradepro_premium') === 'true';
+        let analysesRestantes = 5;
+        let analysesMax = 5;
+        let currentAsset = 'EURUSD';
+        let currentTimeframe = '15M';
+
+        function updateDisplay() {
+            const premiumBanner = document.getElementById('premiumBanner');
+            const trialBadge = document.getElementById('trialBadge');
+            const upgradePrompt = document.getElementById('upgradePrompt');
+            const premiumResults = document.getElementById('premiumResults');
+            const trialResults = document.getElementById('trialResults');
+            const upgradeSection = document.getElementById('upgradeSection');
+            const analysesCount = document.getElementById('analysesCount');
+            const analysesProgress = document.getElementById('analysesProgress');
+
+            if (isPremium) {
+                // Utilisateur Premium
+                premiumBanner.style.background = 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)';
+                trialBadge.textContent = '🏆 Compte Premium - Analyses illimitées';
+                trialBadge.style.background = '#fbbf24';
+                upgradePrompt.style.display = 'none';
+                premiumResults.style.display = 'block';
+                trialResults.style.display = 'none';
+                upgradeSection.style.display = 'none';
+                if (analysesCount) analysesCount.textContent = '∞';
+                if (analysesProgress) analysesProgress.style.width = '100%';
+            } else {
+                // Utilisateur en essai
+                premiumBanner.style.background = 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)';
+                trialBadge.textContent = `🔥 Essai gratuit - ${analysesRestantes} analyses restantes aujourd'hui`;
+                upgradePrompt.style.display = 'block';
+                premiumResults.style.display = 'none';
+                trialResults.style.display = 'block';
+                upgradeSection.style.display = 'block';
+                if (analysesCount) analysesCount.textContent = analysesRestantes;
+                if (analysesProgress) analysesProgress.style.width = (analysesRestantes / analysesMax * 100) + '%';
+                
+                // Compte à rebours
+                const countdown = document.getElementById('countdown');
+                const joursRestants = 7 - Math.floor((Date.now() - startDate) / (1000 * 60 * 60 * 24));
+                countdown.textContent = `${joursRestants} jours d'essai restants`;
+            }
+        }
+
+        // Simuler une date de début d'essai (il y a 2 jours)
+        const startDate = Date.now() - (2 * 24 * 60 * 60 * 1000);
+
+        function selectAsset(asset) {
+            currentAsset = asset;
+            document.querySelectorAll('.asset-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            actualiserAnalyse();
+        }
+
+        function selectTimeframe(tf) {
+            currentTimeframe = tf;
+            document.querySelectorAll('.timeframe-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            actualiserAnalyse();
+        }
+
+        function actualiserAnalyse() {
+            if (!isPremium && analysesRestantes <= 0) {
+                alert("❌ Vous avez utilisé vos 5 analyses gratuites aujourd'hui. Passez à Premium pour continuer !");
+                return;
+            }
+
+            if (!isPremium) {
+                analysesRestantes--;
+                localStorage.setItem('tradepro_analyses', analysesRestantes);
+            }
+
+            updateDisplay();
+
+            // Simuler le chargement
+            const resultsPanel = document.getElementById('resultsPanel');
+            resultsPanel.style.opacity = '0.5';
+            setTimeout(() => {
+                resultsPanel.style.opacity = '1';
+                if (!isPremium && analysesRestantes === 0) {
+                    document.getElementById('trialResults').style.display = 'block';
+                }
+            }, 500);
+        }
+
+        // Charger l'état initial
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedAnalyses = localStorage.getItem('tradepro_analyses');
+            if (savedAnalyses) analysesRestantes = parseInt(savedAnalyses);
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>

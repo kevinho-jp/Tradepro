@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch13: FVG - Fair Value Gaps - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .fvg-diagram {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-family: monospace;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">[Même navigation]</nav>
+    <div class="container">
+        <div class="chapter-header"><h1>🕳️ Chapitre 13: FVG – Fair Value Gaps</h1></div>
+        <div class="chapter-content">
+            <h2>Les gaps de juste valeur</h2>
+            <p>Un FVG (Fair Value Gap) est un déséquilibre créé par une bougie impulsive, laissant un gap entre les ombres des bougies précédente et suivante.</p>
+            <div class="fvg-diagram">
+    Bougie 1: haut 1.0850
+              |
+              | ← FVG (zone sans trading)
+              |
+    Bougie 2: bas 1.0830
+            </div>
+            <div class="mss-card">
+                <h3>📈 FVG haussier</h3>
+                <p>Créé par une bougie verte impulsive. Les institutions n'ont pas pu exécuter tous leurs ordres.</p>
+            </div>
+            <div class="mss-card">
+                <h3>📉 FVG baissier</h3>
+                <p>Créé par une bougie rouge impulsive.</p>
+            </div>
+            <div class="important-box">Les prix reviennent souvent combler les FVG avant de continuer.</div>
+            <div class="example-box">Exemple : EUR/USD monte de 1.0800 à 1.0900 en une bougie → FVG entre 1.0850 et 1.0870.</div>
+            <div class="quiz-section">[Quiz]</div>
+            <div class="chapter-nav">
+                <a href="/pages/smc-ch12.html">← Ch12</a>
+                <a href="/pages/smc-ch14.html" class="btn-premium">Ch14 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation SMC - Smart Money Concepts - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .course-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        .course-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .course-hero p {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            max-width: 800px;
+        }
+        .level-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 4px solid #10b981;
+        }
+        .level-card h2 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        .chapter-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .chapter-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .chapter-item:hover {
+            border-color: #10b981;
+            transform: translateX(5px);
+        }
+        .chapter-item a {
+            color: #1e293b;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+        }
+        .chapter-item a:hover {
+            color: #10b981;
+        }
+        .premium-badge {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+        }
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        .pricing-card .price small {
+            font-size: 1rem;
+            color: #64748b;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .pricing-card li:before {
+            content: "✅";
+            margin-right: 0.5rem;
+            color: #10b981;
+        }
+        .btn-premium {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-premium:hover {
+            background: #34d399;
+            transform: translateY(-2px);
+        }
+        .btn-trial {
+            background: transparent;
+            color: #0f172a;
+            border: 2px solid #10b981;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+        .btn-trial:hover {
+            background: #10b981;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <div class="dropdown">
+                <span class="dropbtn">📊 Outils ▼</span>
+                <div class="dropdown-content">
+                    <a href="/pages/calculateur-risque.html">Calculateur de risque</a>
+                    <a href="/pages/simulateur-levier.html">Simulateur de levier</a>
+                    <a href="/pages/convertisseur-forex.html">Convertisseur Forex</a>
+                    <a href="/pages/calculateur-pips.html">Calculateur de pips</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <span class="dropbtn">📚 Formation ▼</span>
+                <div class="dropdown-content">
+                    <a href="/pages/formation-smc.html" class="active">Formation SMC</a>
+                    <a href="/pages/analyse-fondamentale.html">Analyse fondamentale</a>
+                    <a href="/pages/psychologie.html">Psychologie</a>
+                    <a href="/pages/glossaire-trading.html">Glossaire</a>
+                </div>
+            </div>
+            <a href="/pages/analyseur-marche.html" style="color: #10b981; font-weight: 600;">🔍 Analyseur Premium</a>
+            <a href="/pages/blog.html">Blog</a>
+            <a href="/pages/contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+        <div class="course-hero">
+            <h1>📚 Formation complète SMC</h1>
+            <p>Smart Money Concepts - Comprendre comment les institutions manipulent les marchés et comment trader avec elles</p>
+            <p style="margin-top: 1rem;">+500 étudiants • 4.9/5 • Mis à jour 2026</p>
+        </div>
+
+        <!-- NIVEAU 1: ANALYSE FONDAMENTALE -->
+        <div class="level-card">
+            <h2>📊 Niveau 1: Analyse fondamentale <span style="font-size: 0.9rem; color: #64748b;">(Prérequis)</span></h2>
+            <p>Comprendre pourquoi les marchés bougent avant d'apprendre comment ils bougent.</p>
+            <div class="chapter-list">
+                <div class="chapter-item"><a href="/pages/fondamentale-ch1.html">Ch1: Forces macroéconomiques</a></div>
+                <div class="chapter-item"><a href="/pages/fondamentale-ch2.html">Ch2: Banques centrales</a></div>
+                <div class="chapter-item"><a href="/pages/fondamentale-ch3.html">Ch3: Indicateurs économiques</a></div>
+                <div class="chapter-item"><a href="/pages/fondamentale-ch4.html">Ch4: Corrélations inter-actifs</a></div>
+            </div>
+        </div>
+
+        <!-- NIVEAU 2: INTRODUCTION SMC -->
+        <div class="level-card">
+            <h2>🧠 Niveau 2: Introduction au SMC</h2>
+            <p>Changer votre mindset : du retail à l'institutionnel.</p>
+            <div class="chapter-list">
+                <div class="chapter-item"><a href="/pages/smc-ch5.html">Ch5: Institutions vs Retail</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch6.html">Ch6: La liquidité – carburant des marchés</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch7.html">Ch7: AMD – Accumulation, Manipulation, Distribution</a></div>
+            </div>
+        </div>
+
+        <!-- NIVEAU 3: STRUCTURE DE MARCHÉ -->
+        <div class="level-card">
+            <h2>📐 Niveau 3: Structure de marché</h2>
+            <p>Lire la structure comme un pro.</p>
+            <div class="chapter-list">
+                <div class="chapter-item"><a href="/pages/smc-ch8.html">Ch8: BOS (Break of Structure)</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch9.html">Ch9: CHoCH (Change of Character)</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch10.html">Ch10: MSS (Market Structure Shift)</a></div>
+            </div>
+        </div>
+
+        <!-- NIVEAU 4: ZONES DE LIQUIDITÉ -->
+        <div class="level-card">
+            <h2>🎯 Niveau 4: Zones de liquidité</h2>
+            <p>Où les institutions placent leurs ordres.</p>
+            <div class="chapter-list">
+                <div class="chapter-item"><a href="/pages/smc-ch11.html">Ch11: ERL – External Range Liquidity</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch12.html">Ch12: IRL – Internal Range Liquidity</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch13.html">Ch13: FVG – Fair Value Gaps</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch14.html">Ch14: Order Blocks</a></div>
+            </div>
+        </div>
+
+        <!-- NIVEAU 5: EXÉCUTION -->
+        <div class="level-card">
+            <h2>⚡ Niveau 5: Exécution</h2>
+            <p>Passer à l'action avec un plan solide.</p>
+            <div class="chapter-list">
+                <div class="chapter-item"><a href="/pages/smc-ch15.html">Ch15: Entrées, SL, TP</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch16.html">Ch16: Sessions de trading</a></div>
+                <div class="chapter-item"><a href="/pages/smc-ch17.html">Ch17: Journal et psychologie</a></div>
+            </div>
+        </div>
+
+        <!-- NIVEAU 6: ANALYSEUR PREMIUM -->
+        <div class="level-card" style="border-left-color: #fbbf24;">
+            <h2>🔍 Niveau 6: Analyseur de marché Premium <span class="premium-badge">Payant</span></h2>
+            <p>Outil professionnel de détection automatique des setups SMC en temps réel.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Essai gratuit</h3>
+                    <div class="price">0$</div>
+                    <p>pendant 7 jours</p>
+                    <ul>
+                        <li>Accès à tous les actifs (Forex, Indices, Crypto, Synthétiques)</li>
+                        <li>Détection FVG et Order Blocks</li>
+                        <li>Alertes basiques</li>
+                        <li>5 analyses par jour</li>
+                    </ul>
+                    <button class="btn-trial" onclick="commencerEssai()">Commencer l'essai</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Mensuel</h3>
+                    <div class="price">29,99$ <small>/mois</small></div>
+                    <ul>
+                        <li>Analyses illimitées</li>
+                        <li>Tous les actifs</li>
+                        <li>Détection FVG, OB, Liquidités</li>
+                        <li>Alertes push illimitées</li>
+                        <li>Accès à l'historique</li>
+                        <li>Support prioritaire</li>
+                    </ul>
+                    <button class="btn-premium" onclick="acheterPremium('monthly')">S'abonner</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Annuel</h3>
+                    <div class="price">299,99$ <small>/an</small></div>
+                    <ul>
+                        <li>Économisez 17%</li>
+                        <li>Tous les avantages Mensuel</li>
+                        <li>+ Sessions live mensuelles</li>
+                        <li>+ Accès aux webinaires</li>
+                        <li>+ Analyse personnalisée</li>
+                    </ul>
+                    <button class="btn-premium" onclick="acheterPremium('yearly')">S'abonner</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+                <a href="/pages/contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <a href="/pages/mentions-legales.html">Mentions légales</a>
+                <a href="/pages/cgv.html">CGV</a>
+                <a href="/pages/confidentialite.html">Confidentialité</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC et outils pour traders
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script src="/assets/js/main.js"></script>
+    <script>
+        function commencerEssai() {
+            // Rediriger vers la page d'inscription avec essai gratuit
+            alert("🔓 Essai gratuit de 7 jours activé ! Créez votre compte pour commencer.");
+            window.location.href = "/pages/inscription.html?trial=true";
+        }
+        
+        function acheterPremium(type) {
+            let montant = type === 'monthly' ? 29.99 : 299.99;
+            let libelle = type === 'monthly' ? 'Mensuel' : 'Annuel';
+            alert(`🔒 Redirection vers PayPal pour un paiement sécurisé de ${montant}$ (formule ${libelle})`);
+            // Simuler l'ouverture de PayPal
+            setTimeout(() => {
+                if(confirm("✅ Paiement effectué ? Cliquez sur OK pour activer votre compte Premium")) {
+                    alert("🎉 FÉLICITATIONS ! Vous êtes maintenant membre Premium. Accès illimité à l'analyseur !");
+                    localStorage.setItem('tradepro_premium', 'true');
+                    window.location.href = "/pages/analyseur-marche.html";
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

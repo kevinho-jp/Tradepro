@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch6: La liquidité - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .liquidity-box {
+            background: linear-gradient(135deg, #10b98110, #10b98120);
+            border: 2px solid #10b981;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .liquidity-box h3 {
+            color: #10b981;
+            font-size: 2rem;
+        }
+        .concept-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #10b981;
+        }
+        .example-box {
+            background: #e6f7f0;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .important-box {
+            background: #fef9e7;
+            border-left: 4px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .diagram {
+            display: flex;
+            justify-content: space-around;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 20px;
+        }
+        .diagram-item {
+            text-align: center;
+        }
+        .diagram-arrow {
+            font-size: 2rem;
+            color: #10b981;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>💧 Chapitre 6: La liquidité</h1>
+            <p>Le carburant des marchés – comprendre où va l'argent</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Avancé</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 35 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction à la liquidité</h2>
+            <p>La liquidité est le concept le plus important du SMC. Les institutions ont besoin de liquidités pour entrer et sortir de leurs positions sans faire bouger le prix contre elles. Comprendre où se trouve la liquidité, c'est comprendre où va aller le marché.</p>
+
+            <div class="liquidity-box">
+                <h3>💰 Liquidité = Ordres en attente</h3>
+                <p style="font-size: 1.2rem;">Stop-loss, take-profit, ordres d'entrée – tout ce qui peut être exécuté</p>
+            </div>
+
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Comprendre ce qu'est la liquidité, où la trouver, et comment les institutions l'utilisent pour manipuler les prix.</p>
+            </div>
+
+            <h2>1. Qu'est-ce que la liquidité ?</h2>
+            
+            <p>Dans le contexte du SMC, la liquidité désigne l'ensemble des ordres en attente sur le marché :</p>
+            <ul>
+                <li><strong>Stop-loss :</strong> ordres placés par les traders pour limiter leurs pertes</li>
+                <li><strong>Take-profit :</strong> ordres de prise de bénéfices</li>
+                <li><strong>Buy stops / Sell stops :</strong> ordres d'entrée en cassure</li>
+                <li><strong>Limits :</strong> ordres d'achat/vente à des prix spécifiques</li>
+            </ul>
+
+            <p>Les institutions ont besoin de liquidités pour exécuter leurs ordres massifs. Plus il y a de liquidité à un niveau, plus il est facile pour elles d'entrer ou sortir.</p>
+
+            <h2>2. Les deux types de liquidité</h2>
+
+            <div class="concept-card">
+                <h3>🔵 Liquidité haussière (Buy-side liquidity)</h3>
+                <p>Ce sont les ordres d'achat en attente : stops d'achat au-dessus des résistances, take-profit de vendeurs, etc. Quand le prix monte, il "ramasse" cette liquidité.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>🔴 Liquidité baissière (Sell-side liquidity)</h3>
+                <p>Ce sont les ordres de vente en attente : stops de vente sous les supports, take-profit d'acheteurs, etc. Quand le prix descend, il "ramasse" cette liquidité.</p>
+            </div>
+
+            <h2>3. Où se trouve la liquidité ?</h2>
+
+            <h3>📍 Niveaux psychologiques</h3>
+            <p>Les prix ronds (1.1000, 1.2000, etc.) attirent massivement les stops et take-profit. Les institutions le savent et viennent souvent chercher cette liquidité.</p>
+
+            <h3>📍 Plus hauts / plus bas récents</h3>
+            <p>Les swing highs et swing lows sont des zones où se trouvent de nombreux stops :</p>
+            <ul>
+                <li>Au-dessus d'un plus haut récent → stops d'achat des vendeurs à découvert</li>
+                <li>En dessous d'un plus bas récent → stops de vente des acheteurs</li>
+            </ul>
+
+            <h3>📍 Zones de consolidation (ranges)</h3>
+            <p>Les ranges accumulent de la liquidité des deux côtés. La sortie du range ramasse la liquidité dans la direction opposée.</p>
+
+            <div class="diagram">
+                <div class="diagram-item">
+                    <div>🔴 Stops vendeurs</div>
+                    <div style="font-size: 2rem;">⬆️</div>
+                    <div style="border-top: 2px solid #000; width: 100px;">Résistance</div>
+                    <div style="margin: 1rem 0;">Zone de range</div>
+                    <div style="border-bottom: 2px solid #000; width: 100px;">Support</div>
+                    <div style="font-size: 2rem;">⬇️</div>
+                    <div>🔵 Stops acheteurs</div>
+                </div>
+            </div>
+
+            <h2>4. Comment les institutions utilisent la liquidité</h2>
+
+            <h3>🎯 La chasse aux stops (Stop hunt)</h3>
+            <p>C'est le mécanisme le plus connu. Les institutions poussent le prix au-delà d'un niveau évident pour déclencher les stops, puis inversent la direction.</p>
+
+            <div class="example-box">
+                <h3>📌 Exemple de stop hunt</h3>
+                <p><strong>Situation :</strong> EUR/USD évolue dans un range entre 1.0800 et 1.0900. De nombreux traders ont placé leurs stops au-dessus de 1.0900 et en dessous de 1.0800.</p>
+                <p><strong>Action institutionnelle :</strong> Les institutions poussent le prix à 1.0910 pour déclencher tous les stops d'achat (buy-side liquidity). Une fois la liquidité ramassée, elles vendent et le prix retombe.</p>
+                <p><strong>Résultat :</strong> Le retail est stoppé, l'institution a vendu au plus haut.</p>
+            </div>
+
+            <h3>🎯 La prise de liquidité (Liquidity sweep)</h3>
+            <p>Parfois, les institutions prennent la liquidité et continuent dans la même direction. C'est ce qu'on appelle un "liquidity sweep" suivi d'une continuation.</p>
+
+            <h2>5. Indices de liquidité sur les graphiques</h2>
+
+            <h3>📊 Les mèches (wicks)</h3>
+            <p>Une longue mèche au-dessus d'une résistance ou en dessous d'un support indique que la liquidité a été prise à ce niveau.</p>
+
+            <h3>📊 Les faux breakouts</h3>
+            <p>Un faux breakout est souvent un stop hunt. Le prix dépasse un niveau, ne parvient pas à clôturer au-delà, et retourne dans le range.</p>
+
+            <h3>📊 Les gaps</h3>
+            <p>Les gaps sont des zones sans liquidité. Le prix revient souvent les combler plus tard.</p>
+
+            <h2>6. Stratégies basées sur la liquidité</h2>
+
+            <h3>✅ Attendre la prise de liquidité</h3>
+            <p>Ne tradez jamais un breakout immédiatement. Attendez que le prix prenne la liquidité d'un côté ET montre un rejet avant d'entrer dans l'autre direction.</p>
+
+            <h3>✅ Identifier les zones de liquidité</h3>
+            <p>Avant chaque session, identifiez les niveaux clés où se trouvent les stops :</p>
+            <ul>
+                <li>Plus hauts / plus bas de la veille</li>
+                <li>Prix ronds</li>
+                <li>Bords des ranges</li>
+                <li>Niveaux d'ouverture américaine/européenne</li>
+            </ul>
+
+            <h3>✅ Trader le retour de liquidité</h3>
+            <p>Après une prise de liquidité, cherchez un FVG (Fair Value Gap) ou un order block dans la direction opposée pour entrer.</p>
+
+            <div class="important-box">
+                <h3>💡 Principe fondamental</h3>
+                <p>Le prix va toujours vers la liquidité. Si vous voulez savoir où va aller le marché, demandez-vous où sont les stops et les ordres en attente. C'est là que les institutions iront chercher l'argent.</p>
+            </div>
+
+            <h2>7. Exemple complet d'analyse de liquidité</h2>
+
+            <div class="example-box">
+                <h3>📌 Scénario réel</h3>
+                <p><strong>Contexte :</strong> GBP/USD en daily. Le prix a formé un range entre 1.2500 et 1.2700 depuis 3 semaines.</p>
+                <p><strong>Liquidité identifiée :</strong></p>
+                <ul>
+                    <li>Au-dessus de 1.2700 : stops des vendeurs (buy-side)</li>
+                    <li>En dessous de 1.2500 : stops des acheteurs (sell-side)</li>
+                </ul>
+                <p><strong>Scénario probable :</strong> Le prix va d'abord prendre la liquidité d'un côté, puis inverser pour prendre l'autre côté avant de choisir une direction.</p>
+                <p><strong>Plan de trade :</strong> Attendre que le prix prenne la liquidité au-dessus de 1.2700, puis chercher un FVG baissier pour vendre vers 1.2500.</p>
+            </div>
+
+            <!-- QUIZ -->
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+
+                <div class="quiz-question">1. Qu'est-ce que la liquidité dans le contexte SMC ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'volume', false)">A. Le volume d'échange</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'ordres', true)">B. Les ordres en attente (stops, take-profit)</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'argent', false)">C. L'argent disponible</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'spread', false)">D. Le spread</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Où se trouve généralement la liquidité baissière (sell-side) ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'resistance', false)">A. Au-dessus des résistances</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'support', true)">B. En dessous des supports</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'milieu', false)">C. Au milieu du range</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'nul', false)">D. Partout</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Que signifie une longue mèche au-dessus d'une résistance ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'cassure', false)">A. Cassure valide</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'liquidite', true)">B. La liquidité a été prise</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'rejet', false)">C. Rejet sans importance</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'erreur', false)">D. Erreur de cotation</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/smc-ch5.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Chapitre 5</a>
+                <a href="/pages/smc-ch7.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre 7: AMD →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>

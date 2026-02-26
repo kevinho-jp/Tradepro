@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch2: Banques centrales - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .chapter-content h2 {
+            color: #0f172a;
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+        }
+        .chapter-content h3 {
+            color: #0f172a;
+            margin: 1.5rem 0 0.8rem;
+        }
+        .chapter-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        .chapter-content ul, .chapter-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .important-box {
+            background: #fef9e7;
+            border-left: 4px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .example-box {
+            background: #e6f7f0;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .central-bank-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #e2e8f0;
+        }
+        .central-bank-card h4 {
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-question {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .quiz-option {
+            padding: 0.8rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .quiz-option:hover {
+            border-color: #10b981;
+        }
+        .quiz-option.correct {
+            background: #10b98120;
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background: #dc262620;
+            border-color: #dc2626;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #0f172a;
+            color: white;
+            padding: 1rem;
+        }
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>🏦 Chapitre 2: Banques centrales</h1>
+            <p>Comprendre le rôle et l'impact des banques centrales sur les marchés</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Débutant</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 30 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction</h2>
+            <p>Les banques centrales sont les acteurs les plus puissants des marchés financiers. Elles contrôlent la masse monétaire, fixent les taux d'intérêt et influencent directement la valeur des devises. Comprendre leur fonctionnement est essentiel pour anticiper les mouvements des "Smart Money".</p>
+            
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Maîtriser le rôle des principales banques centrales et savoir interpréter leurs décisions pour anticiper les tendances du marché.</p>
+            </div>
+
+            <h2>1. Les principales banques centrales</h2>
+            
+            <div class="central-bank-card">
+                <h4>🇺🇸 Fed (Federal Reserve) - États-Unis</h4>
+                <p><strong>Rôle :</strong> Maximiser l'emploi et stabiliser les prix</p>
+                <p><strong>Taux actuel :</strong> 5.25% - 5.50%</p>
+                <p><strong>Impact sur le marché :</strong> Le dollar est la devise de réserve mondiale. Les annonces de la Fed font bouger TOUS les marchés.</p>
+                <p><strong>Réunions :</strong> 8 fois par an (FOMC)</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇪🇺 BCE (Banque Centrale Européenne) - Zone Euro</h4>
+                <p><strong>Rôle :</strong> Maintenir la stabilité des prix (inflation sous 2%)</p>
+                <p><strong>Taux actuel :</strong> 4.50%</p>
+                <p><strong>Impact sur le marché :</strong> L'euro est la 2ème devise la plus tradée. La BCE influence EUR/USD directement.</p>
+                <p><strong>Réunions :</strong> Toutes les 6 semaines</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇯🇵 BoJ (Bank of Japan) - Japon</h4>
+                <p><strong>Rôle :</strong> Lutter contre la déflation, stimuler l'économie</p>
+                <p><strong>Taux actuel :</strong> -0.10% (taux négatif)</p>
+                <p><strong>Impact sur le marché :</strong> Le yen est une devise refuge. Ses mouvements impactent les carry trades.</p>
+                <p><strong>Politique particulière :</strong> Contrôle de la courbe des taux (YCC)</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇬🇧 BoE (Bank of England) - Royaume-Uni</h4>
+                <p><strong>Rôle :</strong> Stabilité monétaire et financière</p>
+                <p><strong>Taux actuel :</strong> 5.25%</p>
+                <p><strong>Impact sur le marché :</strong> La livre est très volatile, surtout sur GBP/USD.</p>
+                <p><strong>Réunions :</strong> 8 fois par an</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇨🇭 SNB (Swiss National Bank) - Suisse</h4>
+                <p><strong>Rôle :</strong> Stabilité des prix et de l'économie</p>
+                <p><strong>Taux actuel :</strong> 1.75%</p>
+                <p><strong>Impact sur le marché :</strong> Le franc suisse est une valeur refuge. La SNB intervient souvent pour éviter une appréciation trop forte.</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇨🇦 BoC (Bank of Canada) - Canada</h4>
+                <p><strong>Rôle :</strong> Stabilité monétaire et financière</p>
+                <p><strong>Taux actuel :</strong> 5.00%</p>
+                <p><strong>Impact sur le marché :</strong> Le dollar canadien est corrélé au prix du pétrole.</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇦🇺 RBA (Reserve Bank of Australia) - Australie</h4>
+                <p><strong>Rôle :</strong> Stabilité monétaire, emploi, prospérité</p>
+                <p><strong>Taux actuel :</strong> 4.35%</p>
+                <p><strong>Impact sur le marché :</strong> Le dollar australien est corrélé aux matières premières.</p>
+            </div>
+
+            <div class="central-bank-card">
+                <h4>🇳🇿 RBNZ (Reserve Bank of New Zealand) - Nouvelle-Zélande</h4>
+                <p><strong>Rôle :</strong> Stabilité des prix et soutien à l'économie</p>
+                <p><strong>Taux actuel :</strong> 5.50%</p>
+                <p><strong>Impact sur le marché :</strong> Le kiwi est très sensible aux données agricoles et laitières.</p>
+            </div>
+
+            <h2>2. Les outils des banques centrales</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Outil</th>
+                            <th>Description</th>
+                            <th>Impact sur la devise</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Taux directeurs</strong></td>
+                            <td>Taux auquel les banques commerciales empruntent</td>
+                            <td>Hausse → devise plus forte</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Forward guidance</strong></td>
+                            <td>Indications sur les futures décisions</td>
+                            <td>Anticipation = mouvements avant la décision</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quantitative Easing (QE)</strong></td>
+                            <td>Achat massif d'actifs pour injecter des liquidités</td>
+                            <td>Baisse de la devise (augmente la masse monétaire)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quantitative Tightening (QT)</strong></td>
+                            <td>Vente d'actifs pour retirer des liquidités</td>
+                            <td>Hausse de la devise</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Interventions verbales</strong></td>
+                            <td>Discours des gouverneurs</td>
+                            <td>Volatilité immédiate</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>3. Le calendrier économique</h2>
+            <p>Pour trader avec les institutions, il faut connaître les dates importantes :</p>
+            <ul>
+                <li><strong>Réunions des banques centrales</strong> (calendrier annuel)</li>
+                <li><strong>Comptes-rendus (minutes)</strong> publiés 2-3 semaines après</li>
+                <li><strong>Discours des gouverneurs</strong> (Powell, Lagarde, etc.)</li>
+                <li><strong>Données économiques clés</strong> (NFP, CPI, PIB)</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exemple concret : La Fed et le dollar en 2023-2024</h3>
+                <p><strong>Contexte :</strong> Inflation à 9% en 2022, la Fed commence à augmenter les taux.</p>
+                <p><strong>Actions :</strong> 11 hausses de taux entre 2022 et 2023, de 0% à 5.5%.</p>
+                <p><strong>Résultat :</strong> Le dollar index (DXY) est passé de 90 à 107, soit une hausse de 19%.</p>
+                <p><strong>Leçon :</strong> Les traders SMC qui ont anticipé cette tendance haussière du dollar ont pu se positionner avec les institutions.</p>
+            </div>
+
+            <h2>4. Comment trader les annonces des banques centrales</h2>
+            
+            <h3>Stratégie avant l'annonce</h3>
+            <ul>
+                <li>Analyser les anticipations du marché (FedWatch tool)</li>
+                <li>Identifier les niveaux clés SMC (FVG, Order Blocks) sur les grands timeframes</li>
+                <li>Se positionner dans le sens de la tendance institutionnelle</li>
+            </ul>
+
+            <h3>Pendant l'annonce</h3>
+            <ul>
+                <li>Volatilité extrême – attention au slippage</li>
+                <li>Attendre la structure claire (CHoCH) après la réaction initiale</li>
+                <li>Ne pas trader les 5 premières minutes</li>
+            </ul>
+
+            <h3>Après l'annonce</h3>
+            <ul>
+                <li>La tendance post-annonce dure souvent plusieurs jours</li>
+                <li>Chercher des retracements sur les FVG pour entrer dans la direction</li>
+            </ul>
+
+            <div class="important-box">
+                <h3>💡 À retenir pour le SMC</h3>
+                <p>Les institutions (banques centrales, hedge funds) créent des déséquilibres lors de leurs interventions. Ces déséquilibres se matérialisent par des Fair Value Gaps (FVG) et des Order Blocks sur les graphiques. Dans les prochains chapitres, nous apprendrons à les repérer et à les trader.</p>
+            </div>
+
+            <!-- QUIZ -->
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+                <p>Testez votre compréhension</p>
+
+                <div class="quiz-question">1. Quelle est la banque centrale des États-Unis ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'BCE', false)">A. BCE</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'Fed', true)">B. Fed</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'BoE', false)">C. BoE</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'BoJ', false)">D. BoJ</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Que signifie QE (Quantitative Easing) ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'hausse', false)">A. Hausse des taux</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'achat', true)">B. Achat d'actifs par la banque centrale</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'vente', false)">C. Vente d'actifs</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'baissetaux', false)">D. Baisse des taux</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Quel est l'effet d'une hausse des taux sur la devise ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'baisse', false)">A. La devise baisse</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'monte', true)">B. La devise monte</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'stable', false)">C. Stable</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'volatile', false)">D. Volatile</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/fondamentale-ch1.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Chapitre précédent</a>
+                <a href="/pages/fondamentale-ch3.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre suivant →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .contact-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .contact-container h1 {
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+        .contact-container p {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+        .form-group textarea {
+            min-height: 150px;
+        }
+        .btn-submit {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background: #1e293b;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .contact-item {
+            text-align: center;
+        }
+        .contact-item h3 {
+            color: #10b981;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .contact-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        body.dark-mode .contact-container {
+            background: #1e293b;
+        }
+        body.dark-mode .contact-container h1,
+        body.dark-mode .form-group label {
+            color: #f8fafc;
+        }
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: #0f172a;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation</a>
+            <a href="/pages/analyseur-marche.html">Analyseur</a>
+            <a href="/pages/connexion.html">Connexion</a>
+            <a href="/pages/contact.html" class="active">Contact</a>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+        <h1>📧 Contactez-nous</h1>
+        <p>Une question ? Besoin d'aide ? Notre équipe vous répond sous 24h</p>
+
+        <form onsubmit="event.preventDefault(); sendMessage()">
+            <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="votre@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Sujet</label>
+                <select id="subject">
+                    <option>Question sur la formation</option>
+                    <option>Problème technique</option>
+                    <option>Question sur l'abonnement</option>
+                    <option>Partenariat</option>
+                    <option>Autre</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea id="message" placeholder="Bonjour, je souhaiterais..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Envoyer le message</button>
+        </form>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <p>support@tradepro.com</p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Horaires</h3>
+                <p>Lun-Ven, 9h-18h</p>
+            </div>
+            <div class="contact-item">
+                <h3>⚡ Réponse</h3>
+                <p>Sous 24h</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation</a>
+                <a href="/pages/contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 TradePro</div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function sendMessage() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !message) {
+                alert("Veuillez remplir tous les champs");
+                return;
+            }
+
+            alert("✅ Message envoyé ! Nous vous répondrons dans les plus brefs délais.");
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        }
+    </script>
+</body>
+</html>

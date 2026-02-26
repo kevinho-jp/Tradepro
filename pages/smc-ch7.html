@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch7: AMD - Accumulation, Manipulation, Distribution - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .amd-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        .accumulation {
+            border-left-color: #10b981;
+        }
+        .manipulation {
+            border-left-color: #fbbf24;
+        }
+        .distribution {
+            border-left-color: #dc2626;
+        }
+        .phase-diagram {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+        .phase-item {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .phase-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #10b981;
+            z-index: 1;
+        }
+        .example-box {
+            background: #e6f7f0;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .important-box {
+            background: #fef9e7;
+            border-left: 4px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>🔄 Chapitre 7: AMD – Accumulation, Manipulation, Distribution</h1>
+            <p>Le cycle complet des mouvements institutionnels</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Avancé</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 40 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction au cycle AMD</h2>
+            <p>L'AMD (Accumulation, Manipulation, Distribution) est le modèle qui décrit comment les institutions entrent sur le marché, manipulent le prix pour créer de la liquidité, puis distribuent leurs positions. Comprendre ce cycle est essentiel pour anticiper les mouvements majeurs.</p>
+
+            <div class="phase-diagram">
+                <div class="phase-line"></div>
+                <div class="phase-item" style="background: #10b98120; border-radius: 10px 0 0 10px;">
+                    <h3 style="color: #10b981;">1. Accumulation</h3>
+                    <p>Achat discret</p>
+                </div>
+                <div class="phase-item" style="background: #fbbf2420;">
+                    <h3 style="color: #fbbf24;">2. Manipulation</h3>
+                    <p>Création de liquidité</p>
+                </div>
+                <div class="phase-item" style="background: #dc262620; border-radius: 0 10px 10px 0;">
+                    <h3 style="color: #dc2626;">3. Distribution</h3>
+                    <p>Vente au retail</p>
+                </div>
+            </div>
+
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Maîtriser les trois phases du cycle AMD et savoir les identifier sur vos graphiques pour entrer au bon moment.</p>
+            </div>
+
+            <h2>1. Phase 1: Accumulation</h2>
+
+            <div class="amd-card accumulation">
+                <h3 style="color: #10b981;">📈 Accumulation – Les institutions achètent</h3>
+                <p>Les institutions commencent à acheter (ou vendre) discrètement sur un range. Le prix évolue latéralement, sans direction claire. Le retail s'ennuie, cherche ailleurs.</p>
+                <ul style="margin-top: 1rem;">
+                    <li><strong>Durée :</strong> Quelques jours à plusieurs semaines</li>
+                    <li><strong>Volume :</strong> Élevé mais non détectable par le retail</li>
+                    <li><strong>Comportement du prix :</strong> Range, consolidation, faux signaux</li>
+                    <li><strong>Psychologie retail :</strong> "Le marché ne bouge pas", "je passe à autre chose"</li>
+                </ul>
+            </div>
+
+            <p><strong>Signes d'accumulation :</strong></p>
+            <ul>
+                <li>Le prix teste plusieurs fois un support sans le casser</li>
+                <li>Des bougies avec de longues mèches basses (rejets de vendeurs)</li>
+                <li>Le range se rétrécit (consolidation en triangle)</li>
+                <li>Les indicateurs de momentum sont neutres</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exemple d'accumulation</h3>
+                <p><strong>Situation :</strong> EUR/USD évolue entre 1.0800 et 1.0900 pendant 2 semaines. Chaque fois que le prix approche 1.0800, il rebondit avec de longues mèches basses.</p>
+                <p><strong>Ce qui se passe :</strong> Les institutions achètent discrètement près du support. Le range leur permet d'accumuler des positions sans faire monter le prix.</p>
+            </div>
+
+            <h2>2. Phase 2: Manipulation</h2>
+
+            <div class="amd-card manipulation">
+                <h3 style="color: #fbbf24;">🎭 Manipulation – La chasse aux stops</h3>
+                <p>Une fois les positions accumulées, les institutions ont besoin de liquidités pour entrer leurs derniers ordres. Elles manipulent le prix pour créer un faux breakout qui attire le retail et déclenche les stops.</p>
+                <ul style="margin-top: 1rem;">
+                    <li><strong>Direction :</strong> Opposée à la future tendance réelle</li>
+                    <li><strong>Objectif :</strong> Ramasser la liquidité (stops) des deux côtés</li>
+                    <li><strong>Résultat :</strong> Un faux breakout suivi d'un retournement violent</li>
+                </ul>
+            </div>
+
+            <p><strong>Signes de manipulation :</strong></p>
+            <ul>
+                <li>Le prix casse un niveau clé (support/résistance) mais ne parvient pas à clôturer au-delà</li>
+                <li>Longue mèche au-delà du niveau (wick)</li>
+                <li>Le volume explose sur la bougie de cassure, puis retombe</li>
+                <li>Le prix retourne rapidement dans le range</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exemple de manipulation</h3>
+                <p><strong>Suite de l'exemple :</strong> Après 2 semaines de range, le prix casse soudainement le support à 1.0800 et descend à 1.0780. Les stops des acheteurs sont déclenchés, les vendeurs retail entrent en position.</p>
+                <p><strong>Ce qui se passe :</strong> Les institutions ont créé un faux breakout pour acheter à prix cassé. Elles ramassent tous les stops en dessous du support, puis inversent le marché.</p>
+            </div>
+
+            <h2>3. Phase 3: Distribution</h2>
+
+            <div class="amd-card distribution">
+                <h3 style="color: #dc2626;">📉 Distribution – Les institutions vendent au retail</h3>
+                <p>Après la manipulation, le prix part dans la vraie direction (celle de l'accumulation). Les institutions commencent à distribuer leurs positions au retail qui entre en retard, attiré par la nouvelle tendance.</p>
+                <ul style="margin-top: 1rem;">
+                    <li><strong>Direction :</strong> Celle de l'accumulation initiale</li>
+                    <li><strong>Mouvement :</strong> Impulsif, fort, rapide</li>
+                    <li><strong>Fin :</strong> Le prix atteint des niveaux de liquidité opposés</li>
+                </ul>
+            </div>
+
+            <p><strong>Signes de distribution :</strong></p>
+            <ul>
+                <li>Mouvement fort et directionnel</li>
+                <li>Peu de retracements</li>
+                <li>Le retail entre massivement (vous voyez des posts sur les réseaux sociaux)</li>
+                <li>Le prix atteint des niveaux psychologiques</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exemple de distribution</h3>
+                <p><strong>Suite de l'exemple :</strong> Après le faux breakout baissier, le prix remonte, casse la résistance à 1.0900 et monte jusqu'à 1.1100. Les traders retail voient la cassure et achètent.</p>
+                <p><strong>Ce qui se passe :</strong> Les institutions vendent progressivement leurs positions au retail. Le prix continue de monter tant qu'il y a des acheteurs, mais les institutions sont déjà en train de sortir.</p>
+            </div>
+
+            <h2>4. Le cycle complet sur un graphique</h2>
+
+            <pre style="background: #f8fafc; padding: 2rem; border-radius: 10px; font-family: monospace;">
+    PRIX
+    ↑
+    |                                      🔴 Distribution
+    |                                          /\
+    |                                         /  \
+    |                                        /    \
+    |                                       /      \
+    |                                      /        \
+    |                                     /          \
+    |                                    /            \
+    |                                   /              \
+    |                                  /                \
+    |     🟢 Accumulation              /                  \
+    |   ┌──────┐                     /                    \
+    |   │      │                    /                      \
+    |   │      │                   /                        \
+    |   │      │                  /                          \
+    |   │      │                 /                            \
+    |   │      │                /                              \
+    |   └──────┘               /                                \
+    |          \              /                                  \
+    |           \            /                                    \
+    |            \          /                                      \
+    |             \        /                                        \
+    |              \      /                                          \
+    |               \    /                                            \
+    |                \  /                                              \
+    |                 \/                                                \
+    |                  🟡 Manipulation (faux breakout)                   \
+    |                                                                     \
+    +------------------------------------------------------------------------→ TEMPS
+            </pre>
+
+            <h2>5. Comment trader le cycle AMD</h2>
+
+            <h3>🎯 Pendant l'accumulation</h3>
+            <ul>
+                <li>Identifiez le range et attendez</li>
+                <li>Ne tradez pas à l'intérieur du range</li>
+                <li>Préparez-vous pour la manipulation</li>
+            </ul>
+
+            <h3>🎯 Pendant la manipulation</h3>
+            <ul>
+                <li>N'entrez PAS sur le breakout</li>
+                <li>Attendez le rejet (longue mèche)</li>
+                <li>Cherchez un FVG ou order block dans la direction opposée</li>
+            </ul>
+
+            <h3>🎯 Pendant la distribution</h3>
+            <ul>
+                <li>Entrez dans la direction du mouvement principal</li>
+                <li>Placez vos stops derrière la zone de manipulation</li>
+                <li>Visez les niveaux de liquidité opposés</li>
+            </ul>
+
+            <div class="important-box">
+                <h3>💡 Règle d'or</h3>
+                <p>Ne tradez JAMAIS pendant la manipulation. Attendez que la liquidité soit prise et que le prix montre sa vraie direction. Le retail entre pendant la manipulation, les institutions pendant la distribution.</p>
+            </div>
+
+            <h2>6. AMD sur différentes timeframes</h2>
+
+            <p>Le cycle AMD s'applique à toutes les échelles de temps :</p>
+            <ul>
+                <li><strong>Daily / Weekly :</strong> tendances majeures, swings de plusieurs semaines</li>
+                <li><strong>4H / 1H :</strong> mouvements intraday, trades de 1-3 jours</li>
+                <li><strong>15M / 5M :</strong> scalping, micro-structures</li>
+            </ul>
+
+            <p>La clé est d'identifier le cycle sur la timeframe supérieure avant de chercher des entrées sur les timeframes inférieures.</p>
+
+            <!-- QUIZ -->
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+
+                <div class="quiz-question">1. Dans quelle phase les institutions achètent-elles discrètement ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'distribution', false)">A. Distribution</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'accumulation', true)">B. Accumulation</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'manipulation', false)">C. Manipulation</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'vente', false)">D. Vente</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Quel est le but de la phase de manipulation ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'profit', false)">A. Faire du profit</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'liquidite', true)">B. Ramasser la liquidité (stops)</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'tendance', false)">C. Créer une tendance</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'volume', false)">D. Augmenter le volume</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Quand faut-il entrer en trade selon le cycle AMD ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'manipulation', false)">A. Pendant la manipulation</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'accumulation', false)">B. Pendant l'accumulation</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'distribution', true)">C. Pendant la distribution</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'toujours', false)">D. N'importe quand</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/smc-ch6.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Chapitre 6</a>
+                <a href="/pages/smc-ch8.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre 8: BOS →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>

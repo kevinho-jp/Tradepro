@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch5: Institutions vs Retail - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .institution-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        .retail-card {
+            background: #f8fafc;
+            border: 2px solid #dc2626;
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        .retail-card h3 {
+            color: #dc2626;
+        }
+        .stat-box {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+        .stat-label {
+            color: #64748b;
+        }
+        .important-box {
+            background: #fef9e7;
+            border-left: 4px solid #fbbf24;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .example-box {
+            background: #e6f7f0;
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-option {
+            padding: 0.8rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+        .quiz-option.correct {
+            background: #10b98120;
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background: #dc262620;
+            border-color: #dc2626;
+        }
+        body.dark-mode .retail-card {
+            background: #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>🏛️ Chapitre 5: Institutions vs Retail</h1>
+            <p>Comprendre qui fait vraiment bouger les marchés</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Avancé</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 40 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction au Smart Money Concepts</h2>
+            <p>Le SMC (Smart Money Concepts) est une approche de trading qui cherche à identifier et suivre les actions des "grosses mains" – les institutions financières, banques centrales, hedge funds et market makers qui dominent les marchés.</p>
+            
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Comprendre la différence fondamentale entre les acteurs institutionnels et les traders retail, et pourquoi cette distinction est cruciale pour réussir en trading.</p>
+            </div>
+
+            <h2>1. Qui sont les acteurs du marché ?</h2>
+
+            <div class="comparison-table">
+                <div class="institution-card">
+                    <h3 style="color: #10b981;">🏦 Institutions (Smart Money)</h3>
+                    <ul style="margin-top: 1rem; color: #cbd5e1;">
+                        <li>Banques centrales</li>
+                        <li>Hedge funds</li>
+                        <li>Market makers</li>
+                        <li>Fonds de pension</li>
+                        <li>Banques d'investissement</li>
+                        <li>Fonds souverains</li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: white;"><strong>Capital moyen:</strong> > 1 milliard $</p>
+                </div>
+                <div class="retail-card">
+                    <h3>👤 Retail (Particuliers)</h3>
+                    <ul style="margin-top: 1rem;">
+                        <li>Traders indépendants</li>
+                        <li>Investisseurs particuliers</li>
+                        <li>Day traders</li>
+                        <li>Swing traders</li>
+                        <li>Débutants</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Capital moyen:</strong> 1 000 - 50 000 $</p>
+                </div>
+            </div>
+
+            <h2>2. Les statistiques qui changent tout</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0;">
+                <div class="stat-box">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">des trades retail sont perdants</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">du volume est institutionnel</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">des traders abandonnent en 2 ans</div>
+                </div>
+            </div>
+
+            <p>Pourquoi ? Parce que le retail trade contre les institutions sans le savoir. Le marché est conçu pour transférer l'argent des particuliers vers les professionnels.</p>
+
+            <h2>3. Les avantages des institutions</h2>
+
+            <h3>💰 Capital illimité</h3>
+            <p>Les institutions peuvent déplacer les marchés avec leurs ordres massifs. Un hedge fund qui achète 1 milliard de dollars d'euros fera monter EUR/USD de plusieurs pips, créant des opportunités pour ceux qui suivent.</p>
+
+            <h3>📊 Accès à l'information</h3>
+            <p>Les institutions ont accès à des flux de données en temps réel, des analyses exclusives, et parfois même des informations privilégiées (légalement, via leurs départements de recherche).</p>
+
+            <h3>⚡ Exécution prioritaire</h3>
+            <p>Les ordres institutionnels sont exécutés avant ceux du retail. Quand vous voyez un mouvement sur votre graphique, l'institution est déjà positionnée depuis plusieurs secondes, voire minutes.</p>
+
+            <h3>🧠 Équipes d'experts</h3>
+            <p>Des centaines d'analystes, de traders, de quant développent des stratégies sophistiquées. Vous êtes seul face à des armées.</p>
+
+            <h2>4. Les faiblesses du retail</h2>
+
+            <ul>
+                <li><strong>Manque de capital :</strong> impossible de tenir des positions pendant des drawdowns importants</li>
+                <li><strong>Émotions :</strong> peur, greed, espoir – vos pires ennemis</li>
+                <li><strong>Effet de levier abusif :</strong> recherche de gains rapides → destruction du compte</li>
+                <li><strong>Information retardée :</strong> vous voyez les prix avec quelques millisecondes de retard</li>
+                <li><strong>Manque de discipline :</strong> pas de plan, pas de règles, pas de consistency</li>
+            </ul>
+
+            <h2>5. La manipulation des prix par les institutions</h2>
+
+            <p>Les institutions ont besoin de liquidités pour entrer et sortir de leurs positions. Pour cela, elles créent des mouvements qui attirent le retail dans des directions opposées à leurs intérêts.</p>
+
+            <h3>Les pièges classiques :</h3>
+            <ul>
+                <li><strong>Fake breakouts :</strong> cassure de résistance qui attire les acheteurs, puis retournement violent</li>
+                <li><strong>Stop hunts :</strong> chasse aux stops placés par le retail avant d'inverser la tendance</li>
+                <li><strong>Liquidité des niveaux clés :</strong> les institutions savent où sont vos stops</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exemple concret</h3>
+                <p><strong>Situation :</strong> EUR/USD approche un support majeur à 1.0800. Des milliers de traders retail placent leurs stops en dessous.</p>
+                <p><strong>Action institutionnelle :</strong> Les "grosses mains" poussent le prix sous 1.0800 pour déclencher tous les stops, achètent à prix cassé, puis remontent le marché.</p>
+                <p><strong>Résultat :</strong> Le retail est stoppé, l'institution a acheté au plus bas. La bougie forme un "wick" (mèche) caractéristique.</p>
+            </div>
+
+            <h2>6. Comment passer du côté institutionnel</h2>
+
+            <p>Le SMC n'est pas une méthode magique, mais une façon de penser. Voici les principes à adopter :</p>
+
+            <h3>✅ Penser comme une institution</h3>
+            <ul>
+                <li>Chercher la liquidité – où sont les stops, où sont les ordres ?</li>
+                <li>Ne pas trader les niveaux évidents (tout le monde les voit)</li>
+                <li>Attendre la confirmation, ne pas anticiper</li>
+                <li>Accepter de ne pas entrer au plus bas / plus haut</li>
+            </ul>
+
+            <h3>🎯 Identifier les manipulations</h3>
+            <ul>
+                <li>Les fake breakouts sont des signaux d'entrée potentiels</li>
+                <li>Les longs wicks indiquent une intervention institutionnelle</li>
+                <li>Les ranges sont des zones d'accumulation ou distribution</li>
+            </ul>
+
+            <h3>📈 Suivre le flux</h3>
+            <ul>
+                <li>Analyser les timeframes supérieures (4H, daily, weekly) pour voir la tendance institutionnelle</li>
+                <li>Utiliser les concepts de liquidité, FVG, order blocks (prochains chapitres)</li>
+                <li>Se synchroniser avec les sessions des grandes places financières</li>
+            </ul>
+
+            <div class="important-box">
+                <h3>💡 La clé du SMC</h3>
+                <p>Ne cherchez pas à battre les institutions – rejoignez-les. Identifiez où elles placent leurs ordres, suivez leurs traces, et tradez dans leur direction. C'est tout l'objet des prochains chapitres.</p>
+            </div>
+
+            <h2>7. La psychologie du trader institutionnel</h2>
+
+            <ul>
+                <li><strong>Patience :</strong> les institutions attendent le bon moment, parfois des semaines</li>
+                <li><strong>Discipline :</strong> elles suivent un plan sans émotion</li>
+                <li><strong>Gestion du risque :</strong> elles ne risquent jamais plus de 1-2% sur une position</li>
+                <li><strong>Vision long terme :</strong> elles pensent en mois, pas en minutes</li>
+            </ul>
+
+            <div class="example-box">
+                <h3>📌 Exercice pratique</h3>
+                <p>Ouvrez un graphique EUR/USD en 4H. Cherchez :</p>
+                <ol>
+                    <li>Un niveau de support ou résistance évident</li>
+                    <li>Une bougie avec une longue mèche qui dépasse ce niveau</li>
+                    <li>Un retournement après cette mèche</li>
+                </ol>
+                <p>Ce que vous voyez est probablement une chasse aux stops institutionnelle.</p>
+            </div>
+
+            <!-- QUIZ -->
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+
+                <div class="quiz-question">1. Quel pourcentage du volume total des marchés est généré par les institutions ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, '50', false)">A. 50%</div>
+                <div class="quiz-option" onclick="checkAnswer(this, '70', false)">B. 70%</div>
+                <div class="quiz-option" onclick="checkAnswer(this, '90', true)">C. 90%</div>
+                <div class="quiz-option" onclick="checkAnswer(this, '99', false)">D. 99%</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Pourquoi les institutions poussent-elles parfois le prix sous un support évident ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'perdre', false)">A. Pour perdre de l'argent</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'stops', true)">B. Pour déclencher les stops du retail</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'tend', false)">C. Pour créer une tendance</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'volume', false)">D. Pour augmenter le volume</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Quelle est la première règle pour passer du côté institutionnel ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'vite', false)">A. Entrer vite</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'suivre', true)">B. Suivre le flux institutionnel</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'contraire', false)">C. Faire le contraire</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'levier', false)">D. Utiliser un gros levier</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/fondamentale-ch4.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Retour analyse fondamentale</a>
+                <a href="/pages/smc-ch6.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre 6: La liquidité →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>

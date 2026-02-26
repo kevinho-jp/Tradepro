@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch3: Indicateurs économiques - TradePro</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .chapter-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        .chapter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .indicator-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #10b981;
+        }
+        .indicator-card h3 {
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+        .impact-high {
+            background: #dc2626;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        .impact-medium {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        .impact-low {
+            background: #94a3b8;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .calendar-table th {
+            background: #0f172a;
+            color: white;
+            padding: 1rem;
+        }
+        .calendar-table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .quiz-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-option {
+            padding: 0.8rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📈</div>
+            <span class="logo-text">TradePro</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/pages/formation-smc.html">Formation SMC</a>
+            <a href="/pages/analyseur-marche.html">🔍 Analyseur</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 2rem;">
+        <div class="chapter-header">
+            <h1>📊 Chapitre 3: Indicateurs économiques clés</h1>
+            <p>Les données qui font bouger les marchés</p>
+            <div style="margin-top: 1rem;">
+                <span style="background: #10b981; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.9rem;">Niveau: Intermédiaire</span>
+                <span style="margin-left: 1rem;">⏱️ Temps de lecture: 35 min</span>
+            </div>
+        </div>
+
+        <div class="chapter-content">
+            <h2>Introduction</h2>
+            <p>Les indicateurs économiques sont publiés régulièrement et ont un impact immédiat sur les marchés. Les institutions les surveillent de près pour ajuster leurs positions. Savoir les interpréter vous donne un avantage décisif.</p>
+
+            <div class="important-box">
+                <h3>🎯 Objectif de ce chapitre</h3>
+                <p>Connaître les indicateurs les plus importants, comprendre leur impact et savoir quand les trader.</p>
+            </div>
+
+            <h2>1. Les indicateurs d'emploi</h2>
+
+            <div class="indicator-card">
+                <h3>NFP (Non-Farm Payrolls) <span class="impact-high">Impact Élevé</span></h3>
+                <p><strong>Publication :</strong> Premier vendredi du mois, 14h30 (France)</p>
+                <p><strong>Ce que c'est :</strong> Nombre de créations d'emplois aux USA hors secteur agricole.</p>
+                <p><strong>Impact :</strong> Mouvements de 50 à 100 pips en quelques minutes sur les paires en dollar.</p>
+                <p><strong>À surveiller :</strong> Le chiffre vs prévisions, et le taux de chômage associé.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>Taux de chômage <span class="impact-high">Impact Élevé</span></h3>
+                <p><strong>Publication :</strong> Mensuelle, en même temps que le NFP</p>
+                <p><strong>Ce que c'est :</strong> Pourcentage de la population active sans emploi.</p>
+                <p><strong>Seuil clé :</strong> En dessous de 4% = marché du travail tendu = pression inflationniste.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>Demandes d'allocations chômage <span class="impact-medium">Impact Moyen</span></h3>
+                <p><strong>Publication :</strong> Tous les jeudis à 14h30</p>
+                <p><strong>Ce que c'est :</strong> Nombre de nouvelles inscriptions au chômage.</p>
+                <p><strong>Utilité :</strong> Indicateur avancé de la santé du marché du travail.</p>
+            </div>
+
+            <h2>2. Les indicateurs d'inflation</h2>
+
+            <div class="indicator-card">
+                <h3>CPI (Consumer Price Index) <span class="impact-high">Impact Élevé</span></h3>
+                <p><strong>Publication :</strong> Mensuelle, vers le 10-15 du mois</p>
+                <p><strong>Ce que c'est :</strong> Mesure de l'inflation pour les consommateurs.</p>
+                <p><strong>Composantes :</strong> CPI global et CPI core (hors alimentation et énergie).</p>
+                <p><strong>Impact :</strong> Influence directement les décisions des banques centrales.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>PCE (Personal Consumption Expenditures) <span class="impact-high">Impact Élevé</span></h3>
+                <p><strong>Publication :</strong> Mensuelle, fin de mois</p>
+                <p><strong>Ce que c'est :</strong> L'indicateur d'inflation préféré de la Fed.</p>
+                <p><strong>Particularité :</strong> Plus large que le CPI, prend en compte les changements de comportement des consommateurs.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>PPI (Producer Price Index) <span class="impact-medium">Impact Moyen</span></h3>
+                <p><strong>Publication :</strong> Mensuelle, avant le CPI</p>
+                <p><strong>Ce que c'est :</strong> Inflation au niveau des producteurs.</p>
+                <p><strong>Utilité :</strong> Prédictif de l'inflation future (les hausses de prix des producteurs sont répercutées aux consommateurs).</p>
+            </div>
+
+            <h2>3. Les indicateurs de croissance</h2>
+
+            <div class="indicator-card">
+                <h3>PIB (Produit Intérieur Brut) <span class="impact-high">Impact Élevé</span></h3>
+                <p><strong>Publication :</strong> Trimestrielle</p>
+                <p><strong>Ce que c'est :</strong> Mesure de la croissance économique.</p>
+                <p><strong>Versions :</strong> Préliminaire, puis révisions.</p>
+                <p><strong>Impact :</strong> Une croissance forte = devise forte.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>Ventes au détail <span class="impact-medium">Impact Moyen</span></h3>
+                <p><strong>Publication :</strong> Mensuelle</p>
+                <p><strong>Ce que c'est :</strong> Dépenses des consommateurs (moteur de l'économie).</p>
+                <p><strong>Impact :</strong> Donne une indication sur la santé de la consommation.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>Production industrielle <span class="impact-medium">Impact Moyen</span></h3>
+                <p><strong>Publication :</strong> Mensuelle</p>
+                <p><strong>Ce que c'est :</strong> Activité des usines, mines, services publics.</p>
+                <p><strong>Corrélation :</strong> Liée aux devises de pays exportateurs (CAD, AUD).</p>
+            </div>
+
+            <h2>4. Les indicateurs avancés</h2>
+
+            <div class="indicator-card">
+                <h3>PMI (Purchasing Managers Index) <span class="impact-medium">Impact Moyen</span></h3>
+                <p><strong>Publication :</strong> Mensuelle (première semaine)</p>
+                <p><strong>Ce que c'est :</strong> Enquête auprès des directeurs d'achat.</p>
+                <p><strong>Seuils :</strong> Au-dessus de 50 = expansion, en dessous = contraction.</p>
+                <p><strong>Versions :</strong> Manufacturing et Services.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>Confiance des consommateurs <span class="impact-low">Impact Faible</span></h3>
+                <p><strong>Publication :</strong> Mensuelle</p>
+                <p><strong>Ce que c'est :</strong> Optimisme des ménages sur l'économie.</p>
+                <p><strong>Utilité :</strong> Prédictif des dépenses futures.</p>
+            </div>
+
+            <div class="indicator-card">
+                <h3>Commandes de biens durables <span class="impact-low">Impact Faible</span></h3>
+                <p><strong>Publication :</strong> Mensuelle</p>
+                <p><strong>Ce que c'est :</strong> Commandes de produits avec une durée de vie > 3 ans.</p>
+                <p><strong>Utilité :</strong> Indicateur de l'investissement des entreprises.</p>
+            </div>
+
+            <h2>5. Calendrier des publications</h2>
+
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Indicateur</th>
+                        <th>Pays</th>
+                        <th>Fréquence</th>
+                        <th>Jour typique</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>NFP</td>
+                        <td>USA</td>
+                        <td>Mensuel</td>
+                        <td>1er vendredi</td>
+                        <td>🔴 Élevé</td>
+                    </tr>
+                    <tr>
+                        <td>CPI</td>
+                        <td>USA</td>
+                        <td>Mensuel</td>
+                        <td>10-15</td>
+                        <td>🔴 Élevé</td>
+                    </tr>
+                    <tr>
+                        <td>PCE</td>
+                        <td>USA</td>
+                        <td>Mensuel</td>
+                        <td>Fin de mois</td>
+                        <td>🔴 Élevé</td>
+                    </tr>
+                    <tr>
+                        <td>PIB</td>
+                        <td>Tous</td>
+                        <td>Trimestriel</td>
+                        <td>Variable</td>
+                        <td>🔴 Élevé</td>
+                    </tr>
+                    <tr>
+                        <td>PMI</td>
+                        <td>Tous</td>
+                        <td>Mensuel</td>
+                        <td>1ère semaine</td>
+                        <td>🟡 Moyen</td>
+                    </tr>
+                    <tr>
+                        <td>Ventes au détail</td>
+                        <td>Tous</td>
+                        <td>Mensuel</td>
+                        <td>Mi-mois</td>
+                        <td>🟡 Moyen</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="example-box">
+                <h3>📌 Exemple concret : NFP du 2 février 2024</h3>
+                <p><strong>Prévision :</strong> 180 000 emplois créés</p>
+                <p><strong>Réel :</strong> 353 000 emplois créés</p>
+                <p><strong>Réaction :</strong> EUR/USD -80 pips en 15 minutes, dollar en forte hausse</p>
+                <p><strong>Leçon SMC :</strong> Un FVG s'est formé sur le graphique 5 minutes, donnant une opportunité d'entrée dans le sens de la tendance post-annonce.</p>
+            </div>
+
+            <div class="important-box">
+                <h3>💡 Pour le SMC</h3>
+                <p>Les annonces économiques créent des déséquilibres violents. Attendez que la volatilité se calme (10-15 minutes), puis cherchez :</p>
+                <ul>
+                    <li>Les FVG créés par la bougie d'annonce</li>
+                    <li>Les Order Blocks avant l'annonce</li>
+                    <li>Les retracements sur ces zones pour entrer dans la direction</li>
+                </ul>
+            </div>
+
+            <div class="quiz-section">
+                <h3>📝 Quiz du chapitre</h3>
+
+                <div class="quiz-question">1. Quel indicateur est publié le premier vendredi du mois ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'CPI', false)">A. CPI</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'NFP', true)">B. NFP</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'PCE', false)">C. PCE</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'PMI', false)">D. PMI</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">2. Quel est l'indicateur d'inflation préféré de la Fed ?</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'CPI', false)">A. CPI</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'PCE', true)">B. PCE</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'PPI', false)">C. PPI</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'WPI', false)">D. WPI</div>
+
+                <div class="quiz-question" style="margin-top: 2rem;">3. Un PMI supérieur à 50 signifie :</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'contraction', false)">A. Contraction de l'économie</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'expansion', true)">B. Expansion de l'économie</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'stagnation', false)">C. Stagnation</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'recession', false)">D. Récession</div>
+            </div>
+
+            <div class="chapter-nav">
+                <a href="/pages/fondamentale-ch2.html" class="btn-outline" style="text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #10b981; border-radius: 50px;">← Chapitre précédent</a>
+                <a href="/pages/fondamentale-ch4.html" class="btn-premium" style="text-decoration: none; padding: 0.8rem 2rem; background: #10b981; color: white; border-radius: 50px;">Chapitre suivant →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TradePro</h4>
+                <a href="/">Accueil</a>
+                <a href="/pages/formation-smc.html">Formation SMC</a>
+                <a href="/pages/analyseur-marche.html">Analyseur Premium</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 TradePro - Formation SMC
+        </div>
+    </footer>
+
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</div>
+
+    <script>
+        function checkAnswer(element, answer, isCorrect) {
+            if (isCorrect) {
+                element.classList.add('correct');
+                alert("✅ Bonne réponse !");
+            } else {
+                element.classList.add('incorrect');
+                alert("❌ Mauvaise réponse. Réessayez !");
+            }
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+    </script>
+</body>
+</html>
